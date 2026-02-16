@@ -214,16 +214,19 @@ export function WordDropGame({ lesson, onFinish }: Props) {
         }
       }
 
-      // Arrow keys: navigate between options
+      // Arrow keys: cycle through options
       if (key === 'ArrowLeft' || key === 'ArrowUp') {
         e.preventDefault();
-        setSelectedOptionIndex(0);
-      } else if (key === 'ArrowDown') {
+        // Move left (or wrap to right if at first)
+        const current = selectedOptionIndex ?? -1;
+        const prev = current <= 0 ? options.length - 1 : current - 1;
+        setSelectedOptionIndex(prev);
+      } else if (key === 'ArrowRight' || key === 'ArrowDown') {
         e.preventDefault();
-        setSelectedOptionIndex(1);
-      } else if (key === 'ArrowRight') {
-        e.preventDefault();
-        setSelectedOptionIndex(2);
+        // Move right (or wrap to left if at last)
+        const current = selectedOptionIndex ?? -1;
+        const next = (current + 1) % options.length;
+        setSelectedOptionIndex(next);
       }
 
       // Space or Enter: confirm selected option
