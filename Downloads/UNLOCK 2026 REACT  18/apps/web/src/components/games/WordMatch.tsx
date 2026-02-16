@@ -14,10 +14,10 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
   const store = useProgressStore();
   const vocab = lesson.vocabulary || [];
   const [gameKey, setGameKey] = useState(0);
-  // Waves removed - use all vocabulary
+  // Only show 5 phrases at a time
   const pairs = useMemo(() => {
     const shuffled = shuffle(vocab);
-    return shuffled.length > 0 ? shuffled : [];
+    return shuffled.slice(0, 5); // Limit to 5 pairs
   }, [vocab, gameKey]);
 
   const leftItems = useMemo(() => shuffle(pairs.map(p => ({ text: p.pt, id: p.en, emoji: p.emoji, pt: p.pt }))), [pairs]);
