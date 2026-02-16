@@ -14,11 +14,14 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
   const store = useProgressStore();
   const vocab = lesson.vocabulary || [];
   const [gameKey, setGameKey] = useState(0);
-  // Only show 5 phrases at a time
+  const [usedVocab, setUsedVocab] = useState<Set<string>>(new Set());
+
+  // Only show 5 phrases at a time, pull from unused vocabulary
   const pairs = useMemo(() => {
-    const shuffled = shuffle(vocab);
+    const available = vocab.filter(v => !usedVocab.has(v.en));
+    const shuffled = shuffle(available);
     return shuffled.slice(0, 5); // Limit to 5 pairs
-  }, [vocab, gameKey]);
+  }, [vocab, usedVocab, gameKey]);
 
   const leftItems = useMemo(() => shuffle(pairs.map(p => ({ text: p.pt, id: p.en, emoji: p.emoji, pt: p.pt }))), [pairs]);
   const rightItems = useMemo(() => {
@@ -142,20 +145,36 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
     }
   }, [selectedPt, selectedEnId]);
 
-  // Win check (all unique pairs matched)
+  // Wave check: when all current pairs matched, load next wave OR finish if no more vocab
   useEffect(() => {
     if (matched.size === rightItems.length && rightItems.length > 0 && !finishedRef.current) {
-      setTimeout(() => {
-        finishGameRef.current(true);
-      }, 500);
+      // Check if there are more words to load
+      const remaining = vocab.filter(v => !usedVocab.has(v.en) && !rightItems.some(r => r.id === v.en));
+
+      if (remaining.length === 0) {
+        // No more vocabulary - finish the game
+        setTimeout(() => {
+          finishGameRef.current(true);
+        }, 500);
+      } else {
+        // Load next wave: add current pairs to used vocab, reset matched
+        const newUsed = new Set(usedVocab);
+        pairs.forEach(p => newUsed.add(p.en));
+        setUsedVocab(newUsed);
+        setMatched(new Set());
+        setSelectedPt(null);
+        setSelectedEnId(null);
+        setWrongPair(null);
+      }
     }
-  }, [matched, rightItems.length, finishedRef]);
+  }, [matched, rightItems.length, pairs, usedVocab, vocab, finishedRef]);
 
   const allMatched = matched.size === pairs.length;
 
   const resetGame = useCallback(() => {
     setSelectedPt(null); setSelectedEnId(null); setMatched(new Set()); setWrongPair(null);
     setScore(0); setLives(3); setCombo(0); setGameOver(false); setTimer(45); setCorrectCount(0); setWrongCount(0); setXpGained(0); setRecordBeat(false);
+    setUsedVocab(new Set());
     finishedRef.current = false; startTime.current = Date.now(); answerStart.current = Date.now();
     setGameKey(k => k + 1);
   }, []);
