@@ -546,34 +546,39 @@ export function WordDropGame({ lesson, onFinish }: Props) {
             marginBottom: '15px',
           }}
         >
-          {options.map((opt, i) => (
-            <button
-              key={i}
-              disabled={answering}
-              onClick={() => handleAnswer(opt)}
-              style={{
-                padding: '12px 8px',
-                background: feedbackBlockId !== null && feedbackResult ?
-                  (feedbackResult === 'correct' ? 'rgba(0,255,136,0.3)' : 'rgba(255,68,68,0.3)') :
-                  'linear-gradient(180deg, rgba(20,40,80,0.95), rgba(10,22,40,0.98))',
-                border: feedbackBlockId !== null && feedbackResult ?
-                  (feedbackResult === 'correct' ? '2px solid #00FF88' : '2px solid #FF4444') :
-                  '2px solid #00BFFF',
-                color: feedbackBlockId !== null && feedbackResult ?
-                  (feedbackResult === 'correct' ? '#00FF88' : '#FF4444') :
-                  '#E8E8E8',
-                fontFamily: 'Orbitron, sans-serif',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                cursor: answering ? 'not-allowed' : 'pointer',
-                borderRadius: '8px',
-                transition: 'all 0.2s',
-                opacity: answering ? 0.6 : 1,
-              }}
-            >
-              {opt}
-            </button>
-          ))}
+          {options.map((opt, i) => {
+            const isSelected = selectedOptionIndex === i;
+            return (
+              <button
+                key={i}
+                disabled={answering}
+                onClick={() => handleAnswer(opt)}
+                style={{
+                  padding: '12px 8px',
+                  background: feedbackBlockId !== null && feedbackResult ?
+                    (feedbackResult === 'correct' ? 'rgba(0,255,136,0.3)' : 'rgba(255,68,68,0.3)') :
+                    isSelected ? 'rgba(0,255,136,0.2)' : 'linear-gradient(180deg, rgba(20,40,80,0.95), rgba(10,22,40,0.98))',
+                  border: feedbackBlockId !== null && feedbackResult ?
+                    (feedbackResult === 'correct' ? '2px solid #00FF88' : '2px solid #FF4444') :
+                    isSelected ? '3px solid #00FF88' : '2px solid #00BFFF',
+                  color: feedbackBlockId !== null && feedbackResult ?
+                    (feedbackResult === 'correct' ? '#00FF88' : '#FF4444') :
+                    isSelected ? '#00FF88' : '#E8E8E8',
+                  fontFamily: 'Orbitron, sans-serif',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
+                  cursor: answering ? 'not-allowed' : 'pointer',
+                  borderRadius: '8px',
+                  transition: 'all 0.2s',
+                  opacity: answering ? 0.6 : 1,
+                  boxShadow: isSelected ? '0 0 15px rgba(0,255,136,0.6)' : 'none',
+                  transform: isSelected ? 'scale(1.05)' : 'scale(1)',
+                }}
+              >
+                {opt}
+              </button>
+            );
+          })}
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
