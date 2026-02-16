@@ -54,6 +54,7 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
   const [recordBeat, setRecordBeat] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
+  const [waveCount, setWaveCount] = useState(1);
   const finishedRef = useRef(false);
   const finishGameRef = useRef<(won: boolean) => void>(() => {});
 
@@ -79,12 +80,22 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
     const acc = totalAttempts > 0 ? Math.round((correctCount / totalAttempts) * 100) : 0;
     // completeGame already calls addXP, updateStreak, checkAchievements internally
     const result = store.completeGame(lesson.id, 'word-match', score, rightItems.length * 10);
-    store.logSession({ type: 'word-match', lessonId: lesson.id, score, accuracy: acc, duration, wordsAttempted: totalAttempts });
+    store.logSession({
+      type: 'word-match',
+      lessonId: lesson.id,
+      score,
+      accuracy: acc,
+      duration,
+      wordsAttempted: totalAttempts,
+      waves: waveCount,
+      correct: correctCount,
+      wrong: wrongCount,
+    });
     setXpGained(50 + (result.isPerfect ? 100 : 0));
     setRecordBeat(result.isNewBest);
     setGameOver(true);
     if (won) SFX.victory(); else SFX.gameover();
-  }, [correctCount, wrongCount, score, store, lesson, rightItems.length]);
+  }, [correctCount, wrongCount, score, store, lesson, rightItems.length, waveCount]);
 
   // Keep ref in sync
   useEffect(() => { finishGameRef.current = finishGame; }, [finishGame]);
@@ -157,7 +168,7 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
           finishGameRef.current(true);
         }, 500);
       } else {
-        // Load next wave: add current pairs to used vocab, reset matched
+        // Load next wave: add current pairs to used vocab, reset matched, add time bonus
         const newUsed = new Set(usedVocab);
         pairs.forEach(p => newUsed.add(p.en));
         setUsedVocab(newUsed);
@@ -165,6 +176,12 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
         setSelectedPt(null);
         setSelectedEnId(null);
         setWrongPair(null);
+        // Add 10 seconds bonus for completing a wave
+        setTimer(t => t + 10);
+        // Award bonus points (50 per wave)
+        setScore(s => s + 50);
+        // Increment wave counter
+        setWaveCount(w => w + 1);
       }
     }
   }, [matched, rightItems.length, pairs, usedVocab, vocab, finishedRef]);
@@ -174,7 +191,7 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
   const resetGame = useCallback(() => {
     setSelectedPt(null); setSelectedEnId(null); setMatched(new Set()); setWrongPair(null);
     setScore(0); setLives(3); setCombo(0); setGameOver(false); setTimer(45); setCorrectCount(0); setWrongCount(0); setXpGained(0); setRecordBeat(false);
-    setUsedVocab(new Set());
+    setUsedVocab(new Set()); setWaveCount(1);
     finishedRef.current = false; startTime.current = Date.now(); answerStart.current = Date.now();
     setGameKey(k => k + 1);
   }, []);
