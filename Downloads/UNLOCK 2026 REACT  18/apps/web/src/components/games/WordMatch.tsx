@@ -298,8 +298,6 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
     );
   }
 
-  const fuseW = timer > 0 ? (timer / 45) * 100 : 0;
-
   return (
     <div className="game-page">
       <button className="game-pause-btn" onClick={() => setPaused(!paused)}>{paused ? '▶️' : '⏸️'}</button>
@@ -309,11 +307,7 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
           <div className="hud-item" key={h.l}><div className="hud-label">{h.l}</div><div className="hud-value">{h.v}</div></div>
         ))}
       </div>
-      <div className="timer-bomb">
-        <div className="bomb-icon">💣</div>
-        <div className="bomb-fuse"><div className="bomb-fuse-fill" style={{width:`${fuseW}%`}}/></div>
-        <div className="bomb-time">{Math.ceil(timer)}</div>
-      </div>
+      <div className="timer-neon">{Math.ceil(timer)}</div>
       <div className="wm-cols">
         <div>
           <div className="wm-col-head pt">🇧🇷 PT</div>
