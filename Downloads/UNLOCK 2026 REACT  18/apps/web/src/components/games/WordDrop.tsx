@@ -196,12 +196,13 @@ export function WordDropGame({ lesson, onFinish }: Props) {
   }, [selectedBlockId, blocks, answering, store, lesson, combo]);
 
   useEffect(() => {
-    if (!gameStarted || gameOver || answering || options.length === 0) {
-      setSelectedOptionIndex(null);
-      return;
-    }
-
+    // Always attach the listener, but guard inside the handler
     const handleKeyPress = (e: KeyboardEvent) => {
+      // Only process keyboard if game is active and not currently answering
+      if (!gameStarted || gameOver || answering || options.length === 0) {
+        return;
+      }
+
       const key = e.key;
 
       // Number keys: 1, 2, 3 select and submit
