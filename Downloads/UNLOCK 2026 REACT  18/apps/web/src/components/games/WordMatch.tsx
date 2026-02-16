@@ -55,10 +55,56 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [waveCount, setWaveCount] = useState(1);
+
+  // Visual effects
+  interface Particle { id: number; emoji: string; x: number; y: number; tx: number; ty: number; color: string; }
+  interface ScorePopup { id: number; text: string; x: number; y: number; color: string; }
+  const [particles, setParticles] = useState<Particle[]>([]);
+  const [scorePopups, setScorePopups] = useState<ScorePopup[]>([]);
+  const [screenShaking, setScreenShaking] = useState(false);
+  const [showWaveTransition, setShowWaveTransition] = useState(false);
+  const [waveToShow, setWaveToShow] = useState<number | null>(null);
+  const [comboMilestone, setComboMilestone] = useState<number | null>(null);
+  const particleIdRef = useRef(0);
+  const popupIdRef = useRef(0);
+
   const finishedRef = useRef(false);
   const finishGameRef = useRef<(won: boolean) => void>(() => {});
 
   useEffect(() => { if (!store.hasTutorialSeen('word-match')) setShowTutorial(true); }, []);
+
+  // Spawn particles on match/wrong
+  const spawnParticles = useCallback((x: number, y: number, emoji: string, color: string) => {
+    const newParticles: Particle[] = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2;
+      const distance = 60 + Math.random() * 40;
+      const tx = Math.cos(angle) * distance;
+      const ty = Math.sin(angle) * distance + Math.random() * 40;
+      newParticles.push({
+        id: particleIdRef.current++,
+        emoji: emoji || '✨',
+        x, y, tx, ty, color,
+      });
+    }
+    setParticles(p => [...p, ...newParticles]);
+    setTimeout(() => {
+      setParticles(p => p.filter(pp => !newParticles.some(np => np.id === pp.id)));
+    }, 800);
+  }, []);
+
+  // Spawn score popup
+  const spawnScorePopup = useCallback((x: number, y: number, points: number, color: string) => {
+    const popup: ScorePopup = {
+      id: popupIdRef.current++,
+      text: `+${points}`,
+      x, y, color,
+    };
+    setScorePopups(p => [...p, popup]);
+    setTimeout(() => {
+      setScorePopups(p => p.filter(pp => pp.id !== popup.id));
+    }, 1000);
+  }, []);
 
   // Timer - uses ref to avoid stale closure
   useEffect(() => {
@@ -122,10 +168,22 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
     if (isMatch && matchedPair) {
       // Correct match
       SFX.match();
+      const points = 10 + combo * 5;
       setMatched(m => new Set([...m, selectedEnId]));
-      setScore(s => s + 10 + combo * 5);
+      setScore(s => s + points);
+      const newCombo = combo + 1;
       setCombo(c => c + 1);
       setCorrectCount(c => c + 1);
+
+      // Visual effects for correct match
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '✨', 'var(--green)');
+      spawnScorePopup(window.innerWidth / 2, window.innerHeight / 2 + 50, points, 'var(--green)');
+
+      // Combo milestone effects (5x, 10x, 15x, 20x)
+      if ((newCombo === 5 || newCombo === 10 || newCombo === 15 || newCombo === 20) && comboMilestone !== newCombo) {
+        setComboMilestone(newCombo);
+        setTimeout(() => setComboMilestone(null), 600);
+      }
       // Track word
       store.trackWord({
         en: matchedPair.en, pt: matchedPair.pt, emoji: matchedPair.emoji || '📝', correct: true,
@@ -141,6 +199,12 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
       setLives(l => l - 1);
       setCombo(0);
       setWrongCount(w => w + 1);
+
+      // Visual effects for wrong match
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '💥', 'var(--red)');
+      spawnScorePopup(window.innerWidth / 2, window.innerHeight / 2 + 50, -5, 'var(--red)');
+      setScreenShaking(true);
+      setTimeout(() => setScreenShaking(false), 400);
       // Track as wrong for pt item
       const pair = pairs.find(p => p.en === ptItem.id);
       if (pair) store.trackWord({
@@ -168,20 +232,30 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
           finishGameRef.current(true);
         }, 500);
       } else {
-        // Load next wave: add current pairs to used vocab, reset matched, add time bonus
-        const newUsed = new Set(usedVocab);
-        pairs.forEach(p => newUsed.add(p.en));
-        setUsedVocab(newUsed);
-        setMatched(new Set());
-        setSelectedPt(null);
-        setSelectedEnId(null);
-        setWrongPair(null);
-        // Add 10 seconds bonus for completing a wave
-        setTimer(t => t + 10);
-        // Award bonus points (50 per wave)
-        setScore(s => s + 50);
-        // Increment wave counter
-        setWaveCount(w => w + 1);
+        // Wave celebration effect
+        const nextWave = waveCount + 1;
+        setShowWaveTransition(true);
+        setWaveToShow(nextWave);
+        spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '🌊', 'var(--cyan)');
+        spawnScorePopup(window.innerWidth / 2, window.innerHeight / 2 - 100, 50, 'var(--gold)');
+
+        // Load next wave after brief celebration
+        setTimeout(() => {
+          const newUsed = new Set(usedVocab);
+          pairs.forEach(p => newUsed.add(p.en));
+          setUsedVocab(newUsed);
+          setMatched(new Set());
+          setSelectedPt(null);
+          setSelectedEnId(null);
+          setWrongPair(null);
+          // Add 10 seconds bonus for completing a wave
+          setTimer(t => t + 10);
+          // Award bonus points (50 per wave)
+          setScore(s => s + 50);
+          // Increment wave counter
+          setWaveCount(w => w + 1);
+          setShowWaveTransition(false);
+        }, 800);
       }
     }
   }, [matched, rightItems.length, pairs, usedVocab, vocab, finishedRef]);
@@ -192,6 +266,7 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
     setSelectedPt(null); setSelectedEnId(null); setMatched(new Set()); setWrongPair(null);
     setScore(0); setLives(3); setCombo(0); setGameOver(false); setTimer(45); setCorrectCount(0); setWrongCount(0); setXpGained(0); setRecordBeat(false);
     setUsedVocab(new Set()); setWaveCount(1);
+    setParticles([]); setScorePopups([]); setScreenShaking(false); setShowWaveTransition(false); setComboMilestone(null);
     finishedRef.current = false; startTime.current = Date.now(); answerStart.current = Date.now();
     setGameKey(k => k + 1);
   }, []);
@@ -299,9 +374,9 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
   }
 
   return (
-    <div className="game-page">
+    <div className={`game-page ${screenShaking ? 'wm-screen-shake' : ''}`}>
       <button className="game-pause-btn" onClick={() => setPaused(!paused)}>{paused ? '▶️' : '⏸️'}</button>
-      <div className="game-title-bar"><h1>🔗 WORD MATCH</h1></div>
+      <div className="game-title-bar" style={{ animation: combo > 0 && combo % 5 === 0 ? 'none' : 'none' }}><h1>🔗 WORD MATCH</h1></div>
       <div className="game-hud">
         {[{l:'SCORE',v:score.toString()},{l:'LIVES',v:'❤️'.repeat(Math.max(lives,0))},{l:'COMBO',v:`${combo}x`},{l:'PARES',v:`${matched.size}/${rightItems.length}`}].map(h => (
           <div className="hud-item" key={h.l}><div className="hud-label">{h.l}</div><div className="hud-value">{h.v}</div></div>
@@ -332,6 +407,53 @@ export function WordMatchGame({ lesson, onFinish }: Props) {
           })}
         </div>
       </div>
+
+      {/* Particle Effects */}
+      {particles.map(p => (
+        <div
+          key={p.id}
+          className="wm-particle"
+          style={{
+            left: `${p.x}px`,
+            top: `${p.y}px`,
+            '--tx': `${p.tx}px`,
+            '--ty': `${p.ty}px`,
+            color: p.color,
+          } as any}
+        >
+          {p.emoji}
+        </div>
+      ))}
+
+      {/* Score Popups */}
+      {scorePopups.map(p => (
+        <div
+          key={p.id}
+          className="wm-score-popup"
+          style={{
+            left: `${p.x}px`,
+            top: `${p.y}px`,
+            color: p.color,
+          }}
+        >
+          {p.text}
+        </div>
+      ))}
+
+      {/* Wave Transition Announcement */}
+      {showWaveTransition && waveToShow !== null && (
+        <div className="wm-wave-announcement">
+          <div className="wm-wave-text">WAVE {waveToShow}</div>
+          <div style={{ fontSize: '1.2rem', color: 'var(--cyan)', marginTop: '12px' }}>+10 ⏱️ +50 ⭐</div>
+        </div>
+      )}
+
+      {/* Combo Milestone */}
+      {comboMilestone !== null && (
+        <div className="wm-combo-milestone">
+          <div className="wm-combo-text">{comboMilestone}x COMBO! 🔥</div>
+        </div>
+      )}
     </div>
   );
 }

@@ -296,6 +296,26 @@
 .timer-neon { font-family:Orbitron,sans-serif; font-weight:900; font-size:2.5rem; color:var(--cyan); text-align:center; padding:12px 24px; background:linear-gradient(135deg,rgba(0,191,255,0.15),rgba(153,109,255,0.15)); border:3px solid var(--cyan); border-radius:12px; margin-bottom:15px; box-shadow:0 0 20px rgba(0,191,255,0.6),0 0 40px rgba(153,109,255,0.4),inset 0 0 20px rgba(0,191,255,0.2); animation:timerPulse 0.8s ease-in-out infinite; letter-spacing:2px; text-shadow:0 0 10px rgba(0,191,255,0.8),0 0 20px rgba(153,109,255,0.6); }
 @keyframes timerPulse { 0%,100% { box-shadow:0 0 20px rgba(0,191,255,0.6),0 0 40px rgba(153,109,255,0.4),inset 0 0 20px rgba(0,191,255,0.2); } 50% { box-shadow:0 0 30px rgba(0,191,255,0.8),0 0 60px rgba(153,109,255,0.6),inset 0 0 30px rgba(0,191,255,0.3); } }
 
+/* Word Match Effects */
+.wm-particle { position:fixed; pointer-events:none; font-weight:900; font-size:1.2rem; animation:particleFloat 0.8s ease-out forwards; }
+@keyframes particleFloat { 0% { opacity:1; transform:translate(0,0) scale(1); } 100% { opacity:0; transform:translate(var(--tx),var(--ty)) scale(0); } }
+
+.wm-score-popup { position:fixed; pointer-events:none; font-family:Orbitron,sans-serif; font-weight:900; font-size:1.3rem; animation:scoreFloat 1s ease-out forwards; }
+@keyframes scoreFloat { 0% { opacity:1; transform:translateY(0) scale(1); } 50% { opacity:1; } 100% { opacity:0; transform:translateY(-60px) scale(0.8); } }
+
+.wm-screen-shake { animation:screenShake 0.4s ease-out !important; }
+@keyframes screenShake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-8px); } 50% { transform:translateX(8px); } 75% { transform:translateX(-8px); } }
+
+.wm-wave-announcement { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; animation:wavePopIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards; z-index:500; }
+@keyframes wavePopIn { 0% { opacity:0; transform:translate(-50%,-50%) scale(0.5); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.1); } 100% { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+
+.wm-wave-text { font-family:Orbitron,sans-serif; font-weight:900; font-size:3rem; color:var(--cyan); text-shadow:0 0 20px rgba(0,191,255,0.8),0 0 40px rgba(0,191,255,0.5); letter-spacing:3px; }
+
+.wm-combo-milestone { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; animation:comboBurst 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards; z-index:500; }
+@keyframes comboBurst { 0% { opacity:0; transform:translate(-50%,-50%) scale(0); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.2); } 100% { opacity:0; transform:translate(-50%,-50%) scale(1); } }
+
+.wm-combo-text { font-family:Orbitron,sans-serif; font-weight:900; font-size:2.5rem; color:var(--orange); text-shadow:0 0 20px rgba(255,140,0,0.8),0 0 40px rgba(255,140,0,0.5); letter-spacing:2px; }
+
 /* Daily Drill */
 .drill-page { position:relative; z-index:2; max-width:920px; margin:0 auto; padding:20px 16px 40px; }
 .drill-appbar { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; background:linear-gradient(180deg,rgba(10,22,40,0.98) 0%,rgba(10,22,40,0.9) 100%); border-bottom:3px solid var(--cyan); margin-bottom:20px; border-radius:0 0 12px 12px; }
