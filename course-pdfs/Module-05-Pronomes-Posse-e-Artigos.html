@@ -1,0 +1,3886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>UNLOCK 2026 — Módulo 5: Pronomes, Posse e Artigos</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a2e;
+    background: #fff;
+  }
+  .module-cover {
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 3px solid #0d47a1;
+    margin-bottom: 30px;
+    page-break-after: always;
+  }
+  .module-cover h1 {
+    font-size: 28pt;
+    color: #0d47a1;
+    margin-bottom: 8px;
+  }
+  .module-cover .module-sub {
+    font-size: 14pt;
+    color: #555;
+  }
+  .module-cover .module-stats {
+    margin-top: 30px;
+    font-size: 12pt;
+    color: #777;
+  }
+  .toc { margin-bottom: 30px; page-break-after: always; }
+  .toc h2 { font-size: 18pt; color: #0d47a1; margin-bottom: 15px; border-bottom: 2px solid #0d47a1; padding-bottom: 5px; }
+  .toc-item { padding: 6px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; }
+  .toc-title { font-weight: 600; }
+  .toc-meta { color: #888; font-size: 10pt; }
+
+  .lesson { margin-bottom: 20px; }
+  .lesson-header {
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  .lesson-header h2 { font-size: 16pt; margin-bottom: 4px; }
+  .lesson-desc { font-size: 11pt; opacity: 0.9; }
+  .lesson-meta { font-size: 9pt; opacity: 0.7; margin-top: 4px; }
+
+  .slide {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    background: #fafafa;
+  }
+  .slide-num {
+    font-size: 8pt;
+    color: #aaa;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+  .slide-icon {
+    font-weight: 700;
+    font-size: 12pt;
+    color: #0d47a1;
+    margin-bottom: 6px;
+  }
+  .slide-body { font-size: 11pt; }
+
+  /* Title slide */
+  .slide-title {
+    text-align: center;
+    background: #e3f2fd;
+    border-color: #90caf9;
+    padding: 20px;
+  }
+  .slide-title .big-emoji { font-size: 30pt; }
+  .slide-title h1 { font-size: 22pt; color: #0d47a1; margin: 5px 0; }
+  .slide-title .subtitle { color: #555; font-size: 12pt; }
+
+  /* Situation */
+  .slide-situation { background: #f3e5f5; border-color: #ce93d8; }
+
+  /* Rule */
+  .slide-rule { background: #e0f7fa; border-color: #80deea; }
+  .keyword {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #00838f;
+    text-align: center;
+    margin: 8px 0 4px;
+  }
+  .keyword-after { text-align: center; font-size: 10pt; color: #666; font-style: italic; }
+
+  /* Tip */
+  .slide-tip { background: #fff3e0; border-color: #ffb74d; }
+
+  /* Example */
+  .slide-example { background: #e8f5e9; border-color: #a5d6a7; }
+  .qa { padding: 5px 0; }
+  .q { font-size: 12pt; font-weight: 600; }
+  .q-tr { font-size: 10pt; color: #666; margin-bottom: 4px; }
+  .a { font-size: 12pt; }
+  .a-tr { font-size: 10pt; color: #666; }
+
+  /* Examples table */
+  .examples-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .examples-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+  .ex-emoji { width: 30px; text-align: center; }
+  .ex-en { font-weight: 600; }
+  .ex-pt { color: #666; }
+
+  /* Comparison */
+  .slide-comparison { background: #fce4ec; border-color: #ef9a9a; }
+  .comp-grid { display: flex; gap: 10px; margin: 8px 0; align-items: stretch; }
+  .comp-left, .comp-right {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #ddd;
+  }
+  .comp-left { border-left: 4px solid #e53935; }
+  .comp-right { border-left: 4px solid #43a047; }
+  .comp-vs { display: flex; align-items: center; font-weight: 900; color: #999; font-size: 10pt; }
+  .comp-label { font-weight: 700; font-size: 10pt; margin-bottom: 4px; }
+  .comp-text { font-size: 11pt; }
+  .comp-note { font-size: 9pt; color: #777; margin-top: 4px; }
+  .comp-explanation { font-size: 10pt; color: #444; background: #fff; padding: 8px; border-radius: 4px; margin-top: 6px; border: 1px dashed #ccc; }
+
+  /* Quiz */
+  .slide-quiz { background: #e8eaf6; border-color: #9fa8da; }
+  .quiz-question { font-size: 12pt; font-weight: 600; margin-bottom: 8px; }
+  .quiz-opt { padding: 4px 10px; margin: 3px 0; border-radius: 4px; font-size: 11pt; }
+  .quiz-opt.correct { background: #c8e6c9; font-weight: 700; border-left: 4px solid #43a047; }
+
+  /* Fill blank */
+  .slide-fill { background: #fff9c4; border-color: #fff176; }
+  .fill-prompt { font-weight: 600; margin-bottom: 4px; }
+  .fill-sentence { font-size: 14pt; font-weight: 700; margin: 6px 0; }
+  .fill-answer { font-size: 11pt; color: #2e7d32; }
+
+  /* List */
+  .slide-list { background: #fffde7; border-color: #ffd54f; }
+  .list-items { list-style: none; padding: 0; }
+  .list-items li { padding: 3px 0; font-size: 11pt; }
+
+  /* End */
+  .slide-end { text-align: center; background: #e8f5e9; border-color: #66bb6a; padding: 15px; }
+  .end-text { font-size: 16pt; font-weight: 700; color: #2e7d32; }
+
+  /* Vocabulary */
+  .vocab-section {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    break-inside: avoid;
+  }
+  .vocab-section h3 { font-size: 13pt; color: #0d47a1; margin-bottom: 8px; }
+  .vocab-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .vocab-table th {
+    background: #0d47a1;
+    color: #fff;
+    padding: 5px 8px;
+    text-align: left;
+    font-size: 9pt;
+  }
+  .vocab-table td { padding: 4px 8px; border-bottom: 1px solid #e0e0e0; }
+  .vocab-table tr:nth-child(even) { background: #fafafa; }
+
+  .page-break { page-break-after: always; }
+
+  /* Notes section for editing */
+  .notes-section {
+    margin-top: 20px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 100px;
+  }
+  .notes-section h4 { color: #999; font-size: 10pt; margin-bottom: 10px; }
+  .notes-lines {
+    background: repeating-linear-gradient(
+      transparent, transparent 24px, #e0e0e0 24px, #e0e0e0 25px
+    );
+    min-height: 75px;
+  }
+</style>
+</head>
+<body>
+
+<div class="module-cover">
+  <h1>UNLOCK 2026</h1>
+  <div class="module-sub">Módulo 5: Pronomes, Posse e Artigos</div>
+  <div class="module-stats">10 aulas | 164 slides | 250 palavras</div>
+</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  
+    <div class="toc-item">
+      <span class="toc-title">👤📝 1. Subject Pronouns — I, you, he, she...</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👤➡️ 2. Object Pronouns — me, you, him, her...</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👤📦 3. Possessive Adjectives — my, your, his, her...</span>
+      <span class="toc-meta">17 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👤✨ 4. Possessive 'S — John's car</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">1️⃣📝 5. A / AN — Artigos indefinidos</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">☝️📝 6. THE — Artigo definido</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">❌📝 7. No Article — Quando não usar artigo</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🔢📦 8. Count Nouns — Substantivos contáveis</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">💧📦 9. Non-Count Nouns — Substantivos incontáveis</span>
+      <span class="toc-meta">17 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">📊📦 10. Some / Any / A lot of — Quantificadores</span>
+      <span class="toc-meta">18 slides / 25 vocab</span>
+    </div>
+</div>
+
+
+    <div class="lesson" id="lesson-subject-pronouns">
+      <div class="lesson-header">
+        <h2>👤📝 Aula 1: Subject Pronouns</h2>
+        <p class="lesson-desc">I, you, he, she...</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👤📝</div>
+          <h1>SUBJECT PRONOUNS</h1>
+          <p class="subtitle">Eu, você, ele, ela...</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">👤 SITUAÇÃO</div>
+          <div class="slide-body">Você quer falar de alguém:<br>"<strong>ELE</strong> é meu amigo."<br><br>Como usar pronomes como sujeito?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Pronomes <strong>SUJEITO</strong> = quem FAZ a ação:</div>
+          <div class="keyword">I, YOU, HE, SHE, IT, WE, THEY</div>
+          <div class="keyword-after">Eu, você, ele, ela, isso, nós, eles</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">📋 TABELA COMPLETA</div>
+          <div class="slide-body"><strong>I</strong> = Eu<br><strong>YOU</strong> = Você/Vocês<br><strong>HE</strong> = Ele | <strong>SHE</strong> = Ela<br><strong>IT</strong> = Isso (coisas/animais)<br><strong>WE</strong> = Nós | <strong>THEY</strong> = Eles/Elas</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">👤 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">I</span> am happy.</div>
+            <div class="q-tr">Eu estou feliz.</div>
+            <div class="a"><strong>A:</strong> (eu = sujeito)</div>
+            <div class="a-tr">I = eu</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">👨 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">He</span> is my friend.</div>
+            <div class="q-tr">Ele é meu amigo.</div>
+            <div class="a"><strong>A:</strong> (ele = sujeito)</div>
+            <div class="a-tr">HE = ele</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">👥 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">They</span> are here.</div>
+            <div class="q-tr">Eles estão aqui.</div>
+            <div class="a"><strong>A:</strong> (eles = sujeito)</div>
+            <div class="a-tr">THEY = eles/elas</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">👤 PRONOMES - SINGULAR</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">👤</td>
+                <td class="ex-en"><span class="hl-cyan">I</span> am Brazilian.</td>
+                <td class="ex-pt">Eu sou brasileiro.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👆</td>
+                <td class="ex-en"><span class="hl-cyan">You</span> are nice.</td>
+                <td class="ex-pt">Você é legal.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👨</td>
+                <td class="ex-en"><span class="hl-cyan">He</span> is tall.</td>
+                <td class="ex-pt">Ele é alto.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👩</td>
+                <td class="ex-en"><span class="hl-cyan">She</span> is a doctor.</td>
+                <td class="ex-pt">Ela é médica.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">👥 PRONOMES - PLURAL</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">👥</td>
+                <td class="ex-en"><span class="hl-purple">We</span> are friends.</td>
+                <td class="ex-pt">Nós somos amigos.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👥</td>
+                <td class="ex-en"><span class="hl-purple">They</span> are teachers.</td>
+                <td class="ex-pt">Eles são professores.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👆</td>
+                <td class="ex-en"><span class="hl-purple">You</span> are all welcome.</td>
+                <td class="ex-pt">Vocês são todos bem-vindos.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 IT - PARA COISAS E ANIMAIS</div>
+          <div class="slide-body"><strong>IT</strong> é usado para coisas e animais:<br><br><strong>It</strong> is new. (O carro) É novo.<br><strong>It</strong> is big. (O cachorro) É grande.</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text"><span class="hl-red">Her</span> is my sister.</div>
+              <div class="comp-note">HER não é sujeito</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text"><span class="hl-green">She</span> is my sister.</div>
+              <div class="comp-note">SHE é sujeito</div>
+            </div>
+          </div>
+          <div class="comp-explanation">HER = dela (posse) | SHE = ela (sujeito)</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Ela é minha irmã":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Her is my sister</div>
+            
+              <div class="quiz-opt correct">B) She is my sister</div>
+            
+              <div class="quiz-opt ">C) Hers is my sister</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Nós somos amigos":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Us are friends</div>
+            
+              <div class="quiz-opt ">B) Our are friends</div>
+            
+              <div class="quiz-opt correct">C) We are friends</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">_____ is my friend. (ele)</div>
+          <div class="fill-answer">Resposta: <strong>He</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PRONOMES SUJEITO</div>
+          <ul class="list-items">
+            <li>👤 <strong>I</strong> = Eu | <strong>YOU</strong> = Você</li><li>👫 <strong>HE</strong> = Ele | <strong>SHE</strong> = Ela</li><li>📦 <strong>IT</strong> = Isso (coisas/animais)</li><li>👥 <strong>WE</strong> = Nós | <strong>THEY</strong> = Eles</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>👤</td>
+            <td>Eu sou brasileiro</td>
+            <td>I am Brazilian</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👆</td>
+            <td>Você é legal</td>
+            <td>You are nice</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👨</td>
+            <td>Ele é meu amigo</td>
+            <td>He is my friend / He's my friend</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👩</td>
+            <td>Ela é médica</td>
+            <td>She is a doctor</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📦</td>
+            <td>Isso é novo</td>
+            <td>It is new</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👥</td>
+            <td>Nós somos amigos</td>
+            <td>We are friends</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👥</td>
+            <td>Eles são professores</td>
+            <td>They are teachers</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🐕</td>
+            <td>Ele é grande (cachorro)</td>
+            <td>It is big</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👨‍👩‍👧</td>
+            <td>Nós somos família</td>
+            <td>We are family</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Eles moram aqui</td>
+            <td>They live here</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Subject Pronouns todos os dias</td>
+            <td>I use Subject Pronouns every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Subject Pronouns é importante</td>
+            <td>Subject Pronouns is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Subject Pronouns</td>
+            <td>I understand Subject Pronouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Subject Pronouns no trabalho</td>
+            <td>Subject Pronouns at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Subject Pronouns em casa</td>
+            <td>Subject Pronouns at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Subject Pronouns?</td>
+            <td>What is Subject Pronouns?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Subject Pronouns</td>
+            <td>How to use Subject Pronouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Subject Pronouns</td>
+            <td>Learn Subject Pronouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Subject Pronouns é fácil</td>
+            <td>Subject Pronouns is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Subject Pronouns</td>
+            <td>Subject Pronouns tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Subject Pronouns</td>
+            <td>Be careful with Subject Pronouns</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Subject Pronouns funciona</td>
+            <td>Subject Pronouns works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Subject Pronouns corretamente</td>
+            <td>Use Subject Pronouns correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Subject Pronouns</td>
+            <td>Subject Pronouns example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Subject Pronouns prático</td>
+            <td>Practical Subject Pronouns</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-object-pronouns">
+      <div class="lesson-header">
+        <h2>👤➡️ Aula 2: Object Pronouns</h2>
+        <p class="lesson-desc">me, you, him, her...</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👤➡️</div>
+          <h1>OBJECT PRONOUNS</h1>
+          <p class="subtitle">me, te, ele, ela... (objeto)</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">📞 SITUAÇÃO</div>
+          <div class="slide-body">Você quer que alguém te ligue:<br>"<strong>ME</strong> liga!"<br><br>Como usar pronomes como objeto?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Pronomes <strong>OBJETO</strong> = quem RECEBE a ação:</div>
+          <div class="keyword">ME, YOU, HIM, HER, IT, US, THEM</div>
+          <div class="keyword-after">Me, te, ele, ela, isso, nos, eles</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">📋 TABELA COMPLETA</div>
+          <div class="slide-body"><strong>ME</strong> = Me/Mim<br><strong>YOU</strong> = Te/Você<br><strong>HIM</strong> = Ele/O | <strong>HER</strong> = Ela/A<br><strong>IT</strong> = Isso<br><strong>US</strong> = Nos/Nós | <strong>THEM</strong> = Eles/Os</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📞 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Call <span class="hl-orange">me</span>.</div>
+            <div class="q-tr">Me liga.</div>
+            <div class="a"><strong>A:</strong> (me = objeto)</div>
+            <div class="a-tr">Quem recebe</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">👀 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I saw <span class="hl-orange">him</span>.</div>
+            <div class="q-tr">Eu vi ele.</div>
+            <div class="a"><strong>A:</strong> (him = objeto)</div>
+            <div class="a-tr">Quem recebe</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">💝 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I love <span class="hl-orange">her</span>.</div>
+            <div class="q-tr">Eu amo ela.</div>
+            <div class="a"><strong>A:</strong> (her = objeto)</div>
+            <div class="a-tr">Quem recebe</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">👤 OBJETOS - SINGULAR</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🆘</td>
+                <td class="ex-en">Help <span class="hl-orange">me</span>.</td>
+                <td class="ex-pt">Me ajuda.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎁</td>
+                <td class="ex-en">This is for <span class="hl-orange">you</span>.</td>
+                <td class="ex-pt">Isso é pra você.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📞</td>
+                <td class="ex-en">Call <span class="hl-orange">him</span>.</td>
+                <td class="ex-pt">Liga pra ele.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">✉️</td>
+                <td class="ex-en">Send it to <span class="hl-orange">her</span>.</td>
+                <td class="ex-pt">Manda pra ela.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">👥 OBJETOS - PLURAL</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">👋</td>
+                <td class="ex-en">Wait for <span class="hl-purple">us</span>.</td>
+                <td class="ex-pt">Espera por nós.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🗣️</td>
+                <td class="ex-en">Talk to <span class="hl-purple">them</span>.</td>
+                <td class="ex-pt">Fala com eles.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎁</td>
+                <td class="ex-en">It's for <span class='hl-purple'>us</span>.</td>
+                <td class="ex-pt">É pra nós.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">👤 SUJEITO vs OBJETO 👤➡️</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">👤 SUJEITO (faz)</div>
+              <div class="comp-text"><span class="hl-cyan">He</span> called me.</div>
+              <div class="comp-note">ELE faz a ação</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">➡️ OBJETO (recebe)</div>
+              <div class="comp-text">I called <span class="hl-orange">him</span>.</div>
+              <div class="comp-note">ELE recebe a ação</div>
+            </div>
+          </div>
+          <div class="comp-explanation">HE = sujeito | HIM = objeto</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Help <span class="hl-red">I</span>.</div>
+              <div class="comp-note">I é sujeito</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Help <span class="hl-green">me</span>.</div>
+              <div class="comp-note">ME é objeto</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Depois de verbos, use pronome OBJETO!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Me ajuda":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Help I</div>
+            
+              <div class="quiz-opt correct">B) Help me</div>
+            
+              <div class="quiz-opt ">C) Help my</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu vi eles":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I saw they</div>
+            
+              <div class="quiz-opt correct">B) I saw them</div>
+            
+              <div class="quiz-opt ">C) I saw their</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Call _____ later. (ele)</div>
+          <div class="fill-answer">Resposta: <strong>him</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PRONOMES OBJETO</div>
+          <ul class="list-items">
+            <li>👤 <strong>ME</strong> = me | <strong>YOU</strong> = te</li><li>👫 <strong>HIM</strong> = ele | <strong>HER</strong> = ela</li><li>📦 <strong>IT</strong> = isso</li><li>👥 <strong>US</strong> = nós | <strong>THEM</strong> = eles</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📞</td>
+            <td>Me liga</td>
+            <td>Call me</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👀</td>
+            <td>Eu vi ele</td>
+            <td>I saw him</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💝</td>
+            <td>Eu amo ela</td>
+            <td>I love her</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🗣️</td>
+            <td>Fala com eles</td>
+            <td>Talk to them</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🆘</td>
+            <td>Me ajuda</td>
+            <td>Help me</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📱</td>
+            <td>Me manda mensagem</td>
+            <td>Text me</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👋</td>
+            <td>Espera por nós</td>
+            <td>Wait for us</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎁</td>
+            <td>Isso é pra você</td>
+            <td>This is for you</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✉️</td>
+            <td>Manda pra ela</td>
+            <td>Send it to her</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚗</td>
+            <td>Me leva</td>
+            <td>Take me</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Object Pronouns todos os dias</td>
+            <td>I use Object Pronouns every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Object Pronouns é importante</td>
+            <td>Object Pronouns is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Object Pronouns</td>
+            <td>I understand Object Pronouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Object Pronouns no trabalho</td>
+            <td>Object Pronouns at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Object Pronouns em casa</td>
+            <td>Object Pronouns at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Object Pronouns?</td>
+            <td>What is Object Pronouns?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Object Pronouns</td>
+            <td>How to use Object Pronouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Object Pronouns</td>
+            <td>Learn Object Pronouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Object Pronouns é fácil</td>
+            <td>Object Pronouns is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Object Pronouns</td>
+            <td>Object Pronouns tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Object Pronouns</td>
+            <td>Be careful with Object Pronouns</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Object Pronouns funciona</td>
+            <td>Object Pronouns works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Object Pronouns corretamente</td>
+            <td>Use Object Pronouns correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Object Pronouns</td>
+            <td>Object Pronouns example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Object Pronouns prático</td>
+            <td>Practical Object Pronouns</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-possessive-adjectives">
+      <div class="lesson-header">
+        <h2>👤📦 Aula 3: Possessive Adjectives</h2>
+        <p class="lesson-desc">my, your, his, her...</p>
+        <p class="lesson-meta">17 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👤📦</div>
+          <h1>POSSESSIVE ADJECTIVES</h1>
+          <p class="subtitle">meu, seu, dele, dela...</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">📱 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que algo é seu:<br>"Este é <strong>MEU</strong> celular."<br><br>Como mostrar de QUEM é algo?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Adjetivos <strong>POSSESSIVOS</strong> = mostram de QUEM é:</div>
+          <div class="keyword">MY, YOUR, HIS, HER, ITS, OUR, THEIR</div>
+          <div class="keyword-after">Meu, seu, dele, dela, seu, nosso, deles</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">📋 TABELA COMPLETA</div>
+          <div class="slide-body"><strong>MY</strong> = Meu/Minha<br><strong>YOUR</strong> = Seu/Sua<br><strong>HIS</strong> = Dele | <strong>HER</strong> = Dela<br><strong>ITS</strong> = Seu (coisas/animais)<br><strong>OUR</strong> = Nosso | <strong>THEIR</strong> = Deles</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📱 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> This is <span class="hl-green">my</span> phone.</div>
+            <div class="q-tr">Este é meu celular.</div>
+            <div class="a"><strong>A:</strong> (meu)</div>
+            <div class="a-tr">Posse</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🚗 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-green">His</span> car is new.</div>
+            <div class="q-tr">O carro dele é novo.</div>
+            <div class="a"><strong>A:</strong> (dele)</div>
+            <div class="a-tr">Posse</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">🏠 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-green">Her</span> house is big.</div>
+            <div class="q-tr">A casa dela é grande.</div>
+            <div class="a"><strong>A:</strong> (dela)</div>
+            <div class="a-tr">Posse</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">👤 POSSESSIVOS - SINGULAR</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📱</td>
+                <td class="ex-en"><span class="hl-green">My</span> phone</td>
+                <td class="ex-pt">Meu celular</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏠</td>
+                <td class="ex-en"><span class="hl-green">Your</span> house</td>
+                <td class="ex-pt">Sua casa</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🚗</td>
+                <td class="ex-en"><span class="hl-green">His</span> car</td>
+                <td class="ex-pt">O carro dele</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👜</td>
+                <td class="ex-en"><span class="hl-green">Her</span> bag</td>
+                <td class="ex-pt">A bolsa dela</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">👥 POSSESSIVOS - PLURAL</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🏠</td>
+                <td class="ex-en"><span class="hl-purple">Our</span> house</td>
+                <td class="ex-pt">Nossa casa</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👨‍👩‍👧</td>
+                <td class="ex-en"><span class="hl-purple">Their</span> family</td>
+                <td class="ex-pt">A família deles</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📚</td>
+                <td class="ex-en"><span class="hl-purple">Our</span> books</td>
+                <td class="ex-pt">Nossos livros</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 HIS vs HER</div>
+          <div class="slide-body"><strong>HIS</strong> = dele (homem é dono)<br><strong>HER</strong> = dela (mulher é dona)<br><br>O gênero segue o DONO, não a coisa!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">👨 HIS vs HER 👩</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">👨 HIS (dele)</div>
+              <div class="comp-text"><span class="hl-cyan">His</span> car = carro DELE</div>
+              <div class="comp-note">Homem é dono</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">👩 HER (dela)</div>
+              <div class="comp-text"><span class="hl-purple">Her</span> car = carro DELA</div>
+              <div class="comp-note">Mulher é dona</div>
+            </div>
+          </div>
+          <div class="comp-explanation">O gênero segue o DONO!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text"><span class="hl-red">He</span> car is new.</div>
+              <div class="comp-note">HE é sujeito</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text"><span class="hl-green">His</span> car is new.</div>
+              <div class="comp-note">HIS é possessivo</div>
+            </div>
+          </div>
+          <div class="comp-explanation">HE = ele (sujeito) | HIS = dele (posse)</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "O carro dele":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) He car</div>
+            
+              <div class="quiz-opt ">B) Him car</div>
+            
+              <div class="quiz-opt correct">C) His car</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "A casa dela":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) She house</div>
+            
+              <div class="quiz-opt correct">B) Her house</div>
+            
+              <div class="quiz-opt ">C) Hers house</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">This is _____ phone. (meu)</div>
+          <div class="fill-answer">Resposta: <strong>my</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">📝 RESUMO - POSSESSIVOS</div>
+          <ul class="list-items">
+            <li>👤 <strong>MY</strong> = meu | <strong>YOUR</strong> = seu</li><li>👫 <strong>HIS</strong> = dele | <strong>HER</strong> = dela</li><li>📦 <strong>ITS</strong> = seu (coisas)</li><li>👥 <strong>OUR</strong> = nosso | <strong>THEIR</strong> = deles</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 17</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📱</td>
+            <td>Meu celular</td>
+            <td>My phone</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Sua casa</td>
+            <td>Your house</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚗</td>
+            <td>O carro dele</td>
+            <td>His car</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👜</td>
+            <td>A bolsa dela</td>
+            <td>Her bag</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🐕</td>
+            <td>Nosso cachorro</td>
+            <td>Our dog</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👨‍👩‍👧</td>
+            <td>A família deles</td>
+            <td>Their family</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Meus livros</td>
+            <td>My books</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Seu trabalho</td>
+            <td>Your job</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎂</td>
+            <td>Meu aniversário</td>
+            <td>My birthday</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👦</td>
+            <td>O filho dela</td>
+            <td>Her son</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Possessive Adjectives todos os dias</td>
+            <td>I use Possessive Adjectives every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Possessive Adjectives é importante</td>
+            <td>Possessive Adjectives is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Possessive Adjectives</td>
+            <td>I understand Possessive Adjectives</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Possessive Adjectives no trabalho</td>
+            <td>Possessive Adjectives at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Possessive Adjectives em casa</td>
+            <td>Possessive Adjectives at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Possessive Adjectives?</td>
+            <td>What is Possessive Adjectives?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Possessive Adjectives</td>
+            <td>How to use Possessive Adjectives</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Possessive Adjectives</td>
+            <td>Learn Possessive Adjectives</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Possessive Adjectives é fácil</td>
+            <td>Possessive Adjectives is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Possessive Adjectives</td>
+            <td>Possessive Adjectives tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Possessive Adjectives</td>
+            <td>Be careful with Possessive Adjectives</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Possessive Adjectives funciona</td>
+            <td>Possessive Adjectives works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Possessive Adjectives corretamente</td>
+            <td>Use Possessive Adjectives correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Possessive Adjectives</td>
+            <td>Possessive Adjectives example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Possessive Adjectives prático</td>
+            <td>Practical Possessive Adjectives</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-possessive-s">
+      <div class="lesson-header">
+        <h2>👤✨ Aula 4: Possessive 'S</h2>
+        <p class="lesson-desc">John's car</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👤✨</div>
+          <h1>POSSESSIVE 'S</h1>
+          <p class="subtitle">O carro do John</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🚗 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer de quem é o carro:<br>"O carro <strong>DO JOHN</strong> é novo."<br><br>Como indicar posse com nomes?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Para dizer que algo é DE ALGUÉM:</div>
+          <div class="keyword">NOME + 'S + coisa</div>
+          <div class="keyword-after">John's car = O carro do John</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body"><strong>'S</strong> soa como um Z suave<br><br>John<strong>'s</strong> = "Djonz"<br>Maria<strong>'s</strong> = "Maríaz"</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🚗 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class='hl-cyan'>John's</span> car is new.</div>
+            <div class="q-tr">O carro do John é novo.</div>
+            <div class="a"><strong>A:</strong> (de John)</div>
+            <div class="a-tr">Posse</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🏠 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class='hl-cyan'>Maria's</span> house is big.</div>
+            <div class="q-tr">A casa da Maria é grande.</div>
+            <div class="a"><strong>A:</strong> (de Maria)</div>
+            <div class="a-tr">Posse</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">📱 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> My <span class='hl-cyan'>brother's</span> phone.</div>
+            <div class="q-tr">O celular do meu irmão.</div>
+            <div class="a"><strong>A:</strong> (do irmão)</div>
+            <div class="a-tr">Posse</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">✨ NOME + 'S + COISA</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🐕</td>
+                <td class="ex-en">The <span class='hl-cyan'>neighbor's</span> dog</td>
+                <td class="ex-pt">O cachorro do vizinho</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💼</td>
+                <td class="ex-en">The <span class='hl-cyan'>boss's</span> office</td>
+                <td class="ex-pt">O escritório do chefe</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎂</td>
+                <td class="ex-en">My <span class='hl-cyan'>mom's</span> birthday</td>
+                <td class="ex-pt">O aniversário da minha mãe</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📚</td>
+                <td class="ex-en">The <span class='hl-cyan'>teacher's</span> books</td>
+                <td class="ex-pt">Os livros da professora</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">⚠️ PLURAL JÁ COM S</div>
+          <div class="slide-body">Se o nome já termina em S (plural):<br><br>The <strong>students'</strong> books<br>(os livros dos alunos)<br><br>Só apostrofo, sem S extra!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">🇺🇸 NOME'S vs 🇧🇷 DE + NOME</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">🇺🇸 INGLÊS</div>
+              <div class="comp-text"><span class='hl-cyan'>John's</span> car</div>
+              <div class="comp-note">NOME + 'S + coisa</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">🇧🇷 PORTUGUÊS</div>
+              <div class="comp-text">O carro <span class="hl-purple">do</span> John</div>
+              <div class="comp-note">Coisa + DE + nome</div>
+            </div>
+          </div>
+          <div class="comp-explanation">A ordem é diferente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">The car of John</div>
+              <div class="comp-note">Tradução literal</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">John's car</div>
+              <div class="comp-note">Forma natural</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Use <strong>NOME + 'S</strong> (não OF + nome)</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "O cachorro do Pedro":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Pedro's dog</div>
+            
+              <div class="quiz-opt ">B) Pedro dog</div>
+            
+              <div class="quiz-opt ">C) Dog of Pedro</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "A casa da Maria":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Maria's house</div>
+            
+              <div class="quiz-opt ">B) House of Maria</div>
+            
+              <div class="quiz-opt ">C) Maria house</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">This is _____ phone. (do John)</div>
+          <div class="fill-answer">Resposta: <strong>John's</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - 'S POSSESSIVO</div>
+          <ul class="list-items">
+            <li>✨ <strong>NOME + 'S</strong> = de alguém</li><li>🔄 John's car = O carro DO John</li><li>📝 Plural com S: students' (só ')</li><li>⚠️ Não use "of" com pessoas!</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🚗</td>
+            <td>O carro do John</td>
+            <td>John's car</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>A casa da Maria</td>
+            <td>Maria's house</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📱</td>
+            <td>O celular do meu irmão</td>
+            <td>My brother's phone</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🐕</td>
+            <td>O cachorro da vizinha</td>
+            <td>The neighbor's dog</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>O escritório do chefe</td>
+            <td>The boss's office</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎂</td>
+            <td>O aniversário da minha mãe</td>
+            <td>My mom's birthday</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👕</td>
+            <td>A camisa do Pedro</td>
+            <td>Pedro's shirt</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Os livros da professora</td>
+            <td>The teacher's books</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏢</td>
+            <td>O carro da empresa</td>
+            <td>The company's car</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎒</td>
+            <td>A mochila do aluno</td>
+            <td>The student's backpack</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso O carro do John todos os dias</td>
+            <td>I use O carro do John every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>O carro do John é importante</td>
+            <td>O carro do John is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo O carro do John</td>
+            <td>I understand O carro do John</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>O carro do John no trabalho</td>
+            <td>O carro do John at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>O carro do John em casa</td>
+            <td>O carro do John at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é O carro do John?</td>
+            <td>What is O carro do John?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar O carro do John</td>
+            <td>How to use O carro do John</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender O carro do John</td>
+            <td>Learn O carro do John</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>O carro do John é fácil</td>
+            <td>O carro do John is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de O carro do John</td>
+            <td>O carro do John tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com O carro do John</td>
+            <td>Be careful with O carro do John</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>O carro do John funciona</td>
+            <td>O carro do John works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar O carro do John corretamente</td>
+            <td>Use O carro do John correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de O carro do John</td>
+            <td>O carro do John example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>O carro do John prático</td>
+            <td>Practical O carro do John</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-a-an">
+      <div class="lesson-header">
+        <h2>1️⃣📝 Aula 5: A / AN</h2>
+        <p class="lesson-desc">Artigos indefinidos</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">1️⃣📝</div>
+          <h1>A / AN</h1>
+          <p class="subtitle">Um / Uma (artigos indefinidos)</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🚗 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que tem um carro:<br>"Eu tenho <strong>UM</strong> carro."<br><br>Quando usar A e quando usar AN?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>A</strong> = antes de SOM de CONSOANTE<br><strong>AN</strong> = antes de SOM de VOGAL:</div>
+          <div class="keyword">A car, AN apple</div>
+          <div class="keyword-after">O som é que importa, não a letra!</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ REGRA SIMPLES</div>
+          <div class="slide-body">Vogais: <strong>A, E, I, O, U</strong><br><br>Antes de VOGAL → <strong>AN</strong><br>Antes de CONSOANTE → <strong>A</strong></div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🚗 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I have <span class="hl-cyan">a</span> car.</div>
+            <div class="q-tr">Eu tenho um carro.</div>
+            <div class="a"><strong>A:</strong> (C = consoante)</div>
+            <div class="a-tr">A + car</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🍎 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I want <span class="hl-orange">an</span> apple.</div>
+            <div class="q-tr">Eu quero uma maçã.</div>
+            <div class="a"><strong>A:</strong> (A = vogal)</div>
+            <div class="a-tr">AN + apple</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">🥚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I ate <span class="hl-orange">an</span> egg.</div>
+            <div class="q-tr">Eu comi um ovo.</div>
+            <div class="a"><strong>A:</strong> (E = vogal)</div>
+            <div class="a-tr">AN + egg</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">🔤 A + CONSOANTE</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📖</td>
+                <td class="ex-en"><span class="hl-cyan">A</span> book</td>
+                <td class="ex-pt">Um livro</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏠</td>
+                <td class="ex-en"><span class="hl-cyan">A</span> house</td>
+                <td class="ex-pt">Uma casa</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🐕</td>
+                <td class="ex-en"><span class="hl-cyan">A</span> dog</td>
+                <td class="ex-pt">Um cachorro</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👩‍⚕️</td>
+                <td class="ex-en"><span class="hl-cyan">A</span> doctor</td>
+                <td class="ex-pt">Um médico</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔠 AN + VOGAL</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🍊</td>
+                <td class="ex-en"><span class="hl-orange">An</span> orange</td>
+                <td class="ex-pt">Uma laranja</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">☂️</td>
+                <td class="ex-en"><span class="hl-orange">An</span> umbrella</td>
+                <td class="ex-pt">Um guarda-chuva</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💡</td>
+                <td class="ex-en"><span class="hl-orange">An</span> idea</td>
+                <td class="ex-pt">Uma ideia</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏢</td>
+                <td class="ex-en"><span class="hl-orange">An</span> office</td>
+                <td class="ex-pt">Um escritório</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">⚠️ EXCEÇÕES IMPORTANTES</div>
+          <div class="slide-body">O que importa é o <strong>SOM</strong>, não a letra!<br><br>❌ a hour → ✅ <strong>an</strong> hour (H mudo!)<br>❌ an university → ✅ <strong>a</strong> university (som de Y!)</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text"><span class="hl-red">a</span> hour</div>
+              <div class="comp-note">H é mudo!</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text"><span class="hl-green">an</span> hour</div>
+              <div class="comp-note">Som de vogal</div>
+            </div>
+          </div>
+          <div class="comp-explanation">HOUR tem H mudo → som de "our"!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Uma hora":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) a hour</div>
+            
+              <div class="quiz-opt correct">B) an hour</div>
+            
+              <div class="quiz-opt ">C) one hour</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Uma universidade":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) an university</div>
+            
+              <div class="quiz-opt correct">B) a university</div>
+            
+              <div class="quiz-opt ">C) the university</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">I want _____ apple.</div>
+          <div class="fill-answer">Resposta: <strong>an</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - A / AN</div>
+          <ul class="list-items">
+            <li>🔤 <strong>A</strong> = antes de SOM de consoante</li><li>🔠 <strong>AN</strong> = antes de SOM de vogal</li><li>⚠️ AN hour (H mudo)</li><li>⚠️ A university (som de Y)</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🚗</td>
+            <td>Um carro</td>
+            <td>A car</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍎</td>
+            <td>Uma maçã</td>
+            <td>An apple</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Um livro</td>
+            <td>A book</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥚</td>
+            <td>Um ovo</td>
+            <td>An egg</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Uma casa</td>
+            <td>A house</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>☂️</td>
+            <td>Um guarda-chuva</td>
+            <td>An umbrella</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏰</td>
+            <td>Uma hora</td>
+            <td>An hour</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎓</td>
+            <td>Uma universidade</td>
+            <td>A university</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍊</td>
+            <td>Uma laranja</td>
+            <td>An orange</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🐕</td>
+            <td>Um cachorro</td>
+            <td>A dog</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso A / AN todos os dias</td>
+            <td>I use A / AN every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>A / AN é importante</td>
+            <td>A / AN is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo A / AN</td>
+            <td>I understand A / AN</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>A / AN no trabalho</td>
+            <td>A / AN at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>A / AN em casa</td>
+            <td>A / AN at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é A / AN?</td>
+            <td>What is A / AN?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar A / AN</td>
+            <td>How to use A / AN</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender A / AN</td>
+            <td>Learn A / AN</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>A / AN é fácil</td>
+            <td>A / AN is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de A / AN</td>
+            <td>A / AN tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com A / AN</td>
+            <td>Be careful with A / AN</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>A / AN funciona</td>
+            <td>A / AN works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar A / AN corretamente</td>
+            <td>Use A / AN correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de A / AN</td>
+            <td>A / AN example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>A / AN prático</td>
+            <td>Practical A / AN</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-the">
+      <div class="lesson-header">
+        <h2>☝️📝 Aula 6: THE</h2>
+        <p class="lesson-desc">Artigo definido</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">☝️📝</div>
+          <h1>THE</h1>
+          <p class="subtitle">O / A / Os / As (artigo definido)</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🚗 SITUAÇÃO</div>
+          <div class="slide-body">Você está falando de um carro específico:<br>"<strong>O</strong> carro é vermelho."<br><br>Quando usar THE?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>THE</strong> = algo ESPECÍFICO que ambos conhecem:</div>
+          <div class="keyword">THE</div>
+          <div class="keyword-after">O / A / Os / As (singular e plural!)</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ THE - UM PARA TODOS</div>
+          <div class="slide-body">THE serve para TUDO:<br><br><strong>the</strong> car = o carro<br><strong>the</strong> house = a casa<br><strong>the</strong> books = os livros<br><strong>the</strong> girls = as meninas</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🚗 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-green">The</span> car is red.</div>
+            <div class="q-tr">O carro é vermelho.</div>
+            <div class="a"><strong>A:</strong> (específico)</div>
+            <div class="a-tr">Qual carro? ESSE carro.</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🚪 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Close <span class="hl-green">the</span> door.</div>
+            <div class="q-tr">Fecha a porta.</div>
+            <div class="a"><strong>A:</strong> (específico)</div>
+            <div class="a-tr">Qual porta? ESSA porta.</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-green">The</span> books are here.</div>
+            <div class="q-tr">Os livros estão aqui.</div>
+            <div class="a"><strong>A:</strong> (específico)</div>
+            <div class="a-tr">Plural também!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">☝️ COISAS ÚNICAS (sempre THE)</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">☀️</td>
+                <td class="ex-en"><span class="hl-green">The</span> sun</td>
+                <td class="ex-pt">O sol (só tem um!)</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🌙</td>
+                <td class="ex-en"><span class="hl-green">The</span> moon</td>
+                <td class="ex-pt">A lua</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🌍</td>
+                <td class="ex-en"><span class="hl-green">The</span> world</td>
+                <td class="ex-pt">O mundo</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏛️</td>
+                <td class="ex-en"><span class="hl-green">The</span> president</td>
+                <td class="ex-pt">O presidente</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA DO THE</div>
+          <div class="slide-body">Dois sons diferentes!<br><br>Antes de CONSOANTE: "dã"<br>→ <strong>the</strong> car (dã car)<br><br>Antes de VOGAL: "di"<br>→ <strong>the</strong> apple (di apple)</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">1️⃣ A/AN vs THE ☝️</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ A/AN (qualquer um)</div>
+              <div class="comp-text">I want <span class="hl-cyan">a</span> car.</div>
+              <div class="comp-note">Qualquer carro</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">☝️ THE (específico)</div>
+              <div class="comp-text">I want <span class="hl-green">the</span> car.</div>
+              <div class="comp-note">ESSE carro específico</div>
+            </div>
+          </div>
+          <div class="comp-explanation">A/AN = um qualquer | THE = esse específico</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I like <span class="hl-red">the</span> pizza.</div>
+              <div class="comp-note">Pizza em geral</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I like pizza.</div>
+              <div class="comp-note">Sem artigo</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Coisas em GERAL = sem artigo!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "O sol":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) A sun</div>
+            
+              <div class="quiz-opt ">B) Sun</div>
+            
+              <div class="quiz-opt correct">C) The sun</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Fecha a porta":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Close door</div>
+            
+              <div class="quiz-opt ">B) Close a door</div>
+            
+              <div class="quiz-opt correct">C) Close the door</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">_____ books are on the table.</div>
+          <div class="fill-answer">Resposta: <strong>The</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - THE</div>
+          <ul class="list-items">
+            <li>☝️ <strong>THE</strong> = específico/conhecido</li><li>🔄 Singular e plural: the car, the cars</li><li>☀️ Coisas únicas: the sun, the moon</li><li>🗣️ Som: "dã" ou "di" (antes de vogal)</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🚗</td>
+            <td>O carro</td>
+            <td>The car</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🌙</td>
+            <td>A lua</td>
+            <td>The moon</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>☀️</td>
+            <td>O sol</td>
+            <td>The sun</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>A casa</td>
+            <td>The house</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Os livros</td>
+            <td>The books</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚪</td>
+            <td>A porta</td>
+            <td>The door</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🌍</td>
+            <td>O mundo</td>
+            <td>The world</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏥</td>
+            <td>O hospital</td>
+            <td>The hospital</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏫</td>
+            <td>A escola</td>
+            <td>The school</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👔</td>
+            <td>O chefe</td>
+            <td>The boss</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso THE todos os dias</td>
+            <td>I use THE every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>THE é importante</td>
+            <td>THE is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo THE</td>
+            <td>I understand THE</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>THE no trabalho</td>
+            <td>THE at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>THE em casa</td>
+            <td>THE at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é THE?</td>
+            <td>What is THE?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar THE</td>
+            <td>How to use THE</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender THE</td>
+            <td>Learn THE</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>THE é fácil</td>
+            <td>THE is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de THE</td>
+            <td>THE tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com THE</td>
+            <td>Be careful with THE</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>THE funciona</td>
+            <td>THE works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar THE corretamente</td>
+            <td>Use THE correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de THE</td>
+            <td>THE example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>THE prático</td>
+            <td>Practical THE</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-no-article">
+      <div class="lesson-header">
+        <h2>❌📝 Aula 7: No Article</h2>
+        <p class="lesson-desc">Quando não usar artigo</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">❌📝</div>
+          <h1>NO ARTICLE</h1>
+          <p class="subtitle">Quando NÃO usar artigo</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">☕ SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que gosta de café EM GERAL:<br>"Eu gosto de café."<br><br>Precisa de artigo?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Sem artigo quando falar de coisas <strong>EM GERAL</strong>:</div>
+          <div class="keyword">SEM ARTIGO</div>
+          <div class="keyword-after">Generalizações, nomes, refeições...</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ QUANDO NÃO USAR</div>
+          <div class="slide-body">1️⃣ Coisas em geral: I like coffee<br>2️⃣ Nomes próprios: Maria is here<br>3️⃣ Refeições: after dinner<br>4️⃣ Esportes: I play soccer</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">☕ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I like coffee.</div>
+            <div class="q-tr">Eu gosto de café.</div>
+            <div class="a"><strong>A:</strong> (café em geral)</div>
+            <div class="a-tr">Sem artigo!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎵 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I like music.</div>
+            <div class="q-tr">Eu gosto de música.</div>
+            <div class="a"><strong>A:</strong> (música em geral)</div>
+            <div class="a-tr">Sem artigo!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">🍽️ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I had dinner.</div>
+            <div class="q-tr">Eu jantei.</div>
+            <div class="a"><strong>A:</strong> (refeição)</div>
+            <div class="a-tr">Sem artigo!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">❌ SEM ARTIGO - GERAIS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🍕</td>
+                <td class="ex-en">I love pizza.</td>
+                <td class="ex-pt">Eu amo pizza. (em geral)</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">⚽</td>
+                <td class="ex-en">I play soccer.</td>
+                <td class="ex-pt">Eu jogo futebol.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎶</td>
+                <td class="ex-en">She studies music.</td>
+                <td class="ex-pt">Ela estuda música.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📚</td>
+                <td class="ex-en">Education is important.</td>
+                <td class="ex-pt">Educação é importante.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">❌ SEM ARTIGO - LUGARES/REFEIÇÕES</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🏠</td>
+                <td class="ex-en">I'm at home.</td>
+                <td class="ex-pt">Estou em casa.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💼</td>
+                <td class="ex-en">I'm at work.</td>
+                <td class="ex-pt">Estou no trabalho.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🍳</td>
+                <td class="ex-en">I have breakfast at 7.</td>
+                <td class="ex-pt">Tomo café às 7.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🛌</td>
+                <td class="ex-en">I'm going to bed.</td>
+                <td class="ex-pt">Vou dormir.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">📋 GERAL vs ESPECÍFICO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">🌍 GERAL (sem artigo)</div>
+              <div class="comp-text">I like coffee.</div>
+              <div class="comp-note">Café em geral</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">☝️ ESPECÍFICO (com THE)</div>
+              <div class="comp-text">I like <span class="hl-green">the</span> coffee here.</div>
+              <div class="comp-note">ESSE café específico</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Geral = sem artigo | Específico = THE</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I like <span class="hl-red">the</span> music.</div>
+              <div class="comp-note">Tradução literal</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I like music.</div>
+              <div class="comp-note">Música em geral</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Em geral = SEM artigo!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu gosto de música" (em geral):</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I like the music</div>
+            
+              <div class="quiz-opt correct">B) I like music</div>
+            
+              <div class="quiz-opt ">C) I like a music</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Educação é importante":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) The education is important</div>
+            
+              <div class="quiz-opt correct">B) Education is important</div>
+            
+              <div class="quiz-opt ">C) A education is important</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (sem artigo se for geral):</div>
+          <div class="fill-sentence">I play _____ soccer every day.</div>
+          <div class="fill-answer">Resposta: <strong></strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - SEM ARTIGO</div>
+          <ul class="list-items">
+            <li>🌍 Coisas em GERAL: I like coffee</li><li>👤 Nomes: Maria, Brazil</li><li>🍽️ Refeições: breakfast, lunch, dinner</li><li>⚽ Esportes: soccer, tennis</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>☕</td>
+            <td>Eu gosto de café</td>
+            <td>I like coffee</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Eu gosto de música</td>
+            <td>I like music</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Estou em casa</td>
+            <td>I'm at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Estou no trabalho</td>
+            <td>I'm at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍳</td>
+            <td>Café da manhã</td>
+            <td>Breakfast</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥗</td>
+            <td>Almoço</td>
+            <td>Lunch</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍝</td>
+            <td>Jantar</td>
+            <td>Dinner</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚽</td>
+            <td>Eu jogo futebol</td>
+            <td>I play soccer</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Educação é importante</td>
+            <td>Education is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❤️</td>
+            <td>Amor é lindo</td>
+            <td>Love is beautiful</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso No Article todos os dias</td>
+            <td>I use No Article every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>No Article é importante</td>
+            <td>No Article is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo No Article</td>
+            <td>I understand No Article</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>No Article no trabalho</td>
+            <td>No Article at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>No Article em casa</td>
+            <td>No Article at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é No Article?</td>
+            <td>What is No Article?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar No Article</td>
+            <td>How to use No Article</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender No Article</td>
+            <td>Learn No Article</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>No Article é fácil</td>
+            <td>No Article is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de No Article</td>
+            <td>No Article tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com No Article</td>
+            <td>Be careful with No Article</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>No Article funciona</td>
+            <td>No Article works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar No Article corretamente</td>
+            <td>Use No Article correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de No Article</td>
+            <td>No Article example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>No Article prático</td>
+            <td>Practical No Article</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-count-nouns">
+      <div class="lesson-header">
+        <h2>🔢📦 Aula 8: Count Nouns</h2>
+        <p class="lesson-desc">Substantivos contáveis</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🔢📦</div>
+          <h1>COUNT NOUNS</h1>
+          <p class="subtitle">Coisas que dá pra contar</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🍎 SITUAÇÃO</div>
+          <div class="slide-body">Você tem maçãs e quer contar:<br>"Eu tenho <strong>TRÊS</strong> maçãs."<br><br>Quais coisas podem ser contadas?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>CONTÁVEIS</strong> = coisas que podem ser contadas:</div>
+          <div class="keyword">ONE, TWO, THREE...</div>
+          <div class="keyword-after">Têm singular e plural!</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ CARACTERÍSTICAS</div>
+          <div class="slide-body">Substantivos contáveis:<br><br>✅ Podem ter A/AN na frente<br>✅ Podem ter número na frente<br>✅ Têm forma plural (+S)</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🍎 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I have <span class="hl-cyan">three apples</span>.</div>
+            <div class="q-tr">Eu tenho três maçãs.</div>
+            <div class="a"><strong>A:</strong> (contável)</div>
+            <div class="a-tr">Pode contar!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🚗 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I have <span class="hl-cyan">two cars</span>.</div>
+            <div class="q-tr">Eu tenho dois carros.</div>
+            <div class="a"><strong>A:</strong> (contável)</div>
+            <div class="a-tr">Pode contar!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I bought <span class="hl-cyan">five books</span>.</div>
+            <div class="q-tr">Eu comprei cinco livros.</div>
+            <div class="a"><strong>A:</strong> (contável)</div>
+            <div class="a-tr">Pode contar!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">🔢 CONTÁVEIS COMUNS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🍎</td>
+                <td class="ex-en">apple → apples</td>
+                <td class="ex-pt">maçã → maçãs</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🚗</td>
+                <td class="ex-en">car → cars</td>
+                <td class="ex-pt">carro → carros</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📚</td>
+                <td class="ex-en">book → books</td>
+                <td class="ex-pt">livro → livros</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🪑</td>
+                <td class="ex-en">chair → chairs</td>
+                <td class="ex-pt">cadeira → cadeiras</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">⚠️ PLURAIS IRREGULARES</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">👤</td>
+                <td class="ex-en">person → <span class="hl-purple">people</span></td>
+                <td class="ex-pt">pessoa → pessoas</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👶</td>
+                <td class="ex-en">child → <span class="hl-purple">children</span></td>
+                <td class="ex-pt">criança → crianças</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🦷</td>
+                <td class="ex-en">tooth → <span class="hl-purple">teeth</span></td>
+                <td class="ex-pt">dente → dentes</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👣</td>
+                <td class="ex-en">foot → <span class="hl-purple">feet</span></td>
+                <td class="ex-pt">pé → pés</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">❓ HOW MANY?</div>
+          <div class="slide-body">Para perguntar quantidade de CONTÁVEIS:<br><br><strong>How many</strong> apples?<br>Quantas maçãs?<br><br>MANY = para contáveis!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">How <span class="hl-red">much</span> apples?</div>
+              <div class="comp-note">MUCH é para incontáveis</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">How <span class="hl-green">many</span> apples?</div>
+              <div class="comp-note">MANY para contáveis</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Contáveis = HOW <strong>MANY</strong>!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Para perguntar quantidade de contáveis:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) How much</div>
+            
+              <div class="quiz-opt correct">B) How many</div>
+            
+              <div class="quiz-opt ">C) How</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Plural de "child":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) childs</div>
+            
+              <div class="quiz-opt ">B) childrens</div>
+            
+              <div class="quiz-opt correct">C) children</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">How _____ books do you have?</div>
+          <div class="fill-answer">Resposta: <strong>many</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - CONTÁVEIS</div>
+          <ul class="list-items">
+            <li>🔢 Podem ser contados: 1, 2, 3...</li><li>📝 Têm singular e plural</li><li>❓ Pergunta: HOW MANY?</li><li>⚠️ Alguns têm plural irregular</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🍎</td>
+            <td>Uma maçã / maçãs</td>
+            <td>An apple / apples</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚗</td>
+            <td>Um carro / carros</td>
+            <td>A car / cars</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Um livro / livros</td>
+            <td>A book / books</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🪑</td>
+            <td>Uma cadeira / cadeiras</td>
+            <td>A chair / chairs</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📦</td>
+            <td>Uma caixa / caixas</td>
+            <td>A box / boxes</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👤</td>
+            <td>Uma pessoa / pessoas</td>
+            <td>A person / people</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👶</td>
+            <td>Uma criança / crianças</td>
+            <td>A child / children</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🦷</td>
+            <td>Um dente / dentes</td>
+            <td>A tooth / teeth</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👣</td>
+            <td>Um pé / pés</td>
+            <td>A foot / feet</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🐟</td>
+            <td>Um peixe / peixes</td>
+            <td>A fish / fish</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Count Nouns todos os dias</td>
+            <td>I use Count Nouns every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Count Nouns é importante</td>
+            <td>Count Nouns is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Count Nouns</td>
+            <td>I understand Count Nouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Count Nouns no trabalho</td>
+            <td>Count Nouns at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Count Nouns em casa</td>
+            <td>Count Nouns at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Count Nouns?</td>
+            <td>What is Count Nouns?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Count Nouns</td>
+            <td>How to use Count Nouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Count Nouns</td>
+            <td>Learn Count Nouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Count Nouns é fácil</td>
+            <td>Count Nouns is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Count Nouns</td>
+            <td>Count Nouns tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Count Nouns</td>
+            <td>Be careful with Count Nouns</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Count Nouns funciona</td>
+            <td>Count Nouns works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Count Nouns corretamente</td>
+            <td>Use Count Nouns correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Count Nouns</td>
+            <td>Count Nouns example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Count Nouns prático</td>
+            <td>Practical Count Nouns</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-non-count-nouns">
+      <div class="lesson-header">
+        <h2>💧📦 Aula 9: Non-Count Nouns</h2>
+        <p class="lesson-desc">Substantivos incontáveis</p>
+        <p class="lesson-meta">17 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">💧📦</div>
+          <h1>NON-COUNT NOUNS</h1>
+          <p class="subtitle">Coisas que NÃO dá pra contar</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💧 SITUAÇÃO</div>
+          <div class="slide-body">Você precisa de água:<br>"Eu preciso de <strong>ÁGUA</strong>."<br><br>Você não pode dizer "duas águas"...</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>INCONTÁVEIS</strong> = não podem ser contados diretamente:</div>
+          <div class="keyword">SEM PLURAL</div>
+          <div class="keyword-after">water, money, information...</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ CARACTERÍSTICAS</div>
+          <div class="slide-body">Substantivos incontáveis:<br><br>❌ Sem A/AN na frente<br>❌ Sem número na frente<br>❌ Sem forma plural</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">💧 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I need <span class="hl-orange">water</span>.</div>
+            <div class="q-tr">Eu preciso de água.</div>
+            <div class="a"><strong>A:</strong> (não "waters")</div>
+            <div class="a-tr">Incontável!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">💰 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I have <span class="hl-orange">money</span>.</div>
+            <div class="q-tr">Eu tenho dinheiro.</div>
+            <div class="a"><strong>A:</strong> (não "moneys")</div>
+            <div class="a-tr">Incontável!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">ℹ️ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I need <span class="hl-orange">information</span>.</div>
+            <div class="q-tr">Eu preciso de informação.</div>
+            <div class="a"><strong>A:</strong> (não "informations")</div>
+            <div class="a-tr">Incontável!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">💧 INCONTÁVEIS COMUNS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">💧</td>
+                <td class="ex-en">water</td>
+                <td class="ex-pt">água</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🍚</td>
+                <td class="ex-en">rice</td>
+                <td class="ex-pt">arroz</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💰</td>
+                <td class="ex-en">money</td>
+                <td class="ex-pt">dinheiro</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">ℹ️</td>
+                <td class="ex-en">information</td>
+                <td class="ex-pt">informação</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">❤️ MAIS INCONTÁVEIS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">💡</td>
+                <td class="ex-en">advice</td>
+                <td class="ex-pt">conselho</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎵</td>
+                <td class="ex-en">music</td>
+                <td class="ex-pt">música</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">❤️</td>
+                <td class="ex-en">love</td>
+                <td class="ex-pt">amor</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📰</td>
+                <td class="ex-en">news</td>
+                <td class="ex-pt">notícias</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">❓ HOW MUCH?</div>
+          <div class="slide-body">Para perguntar quantidade de INCONTÁVEIS:<br><br><strong>How much</strong> water?<br>Quanta água?<br><br>MUCH = para incontáveis!</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">💡 PARA CONTAR INCONTÁVEIS</div>
+          <div class="slide-body">Use unidades de medida:<br><br>• a <strong>glass of</strong> water = um copo de água<br>• a <strong>piece of</strong> advice = um conselho<br>• a <strong>piece of</strong> news = uma notícia</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I need <span class="hl-red">informations</span>.</div>
+              <div class="comp-note">INFORMATION não tem plural</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I need <span class="hl-green">information</span>.</div>
+              <div class="comp-note">Sem S</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Incontáveis NÃO têm plural!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Quanta água?":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) How many water</div>
+            
+              <div class="quiz-opt correct">B) How much water</div>
+            
+              <div class="quiz-opt ">C) How water</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "NEWS" (notícias) é:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Singular</div>
+            
+              <div class="quiz-opt ">B) Plural</div>
+            
+              <div class="quiz-opt correct">C) Incontável (singular!)</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">How _____ money do you need?</div>
+          <div class="fill-answer">Resposta: <strong>much</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">📝 RESUMO - INCONTÁVEIS</div>
+          <ul class="list-items">
+            <li>💧 Não podem ser contados diretamente</li><li>❌ Sem plural: water (não "waters")</li><li>❓ Pergunta: HOW MUCH?</li><li>📏 Use medidas: a glass of water</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 17</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>💧</td>
+            <td>Água</td>
+            <td>Water</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍚</td>
+            <td>Arroz</td>
+            <td>Rice</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💰</td>
+            <td>Dinheiro</td>
+            <td>Money</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>ℹ️</td>
+            <td>Informação</td>
+            <td>Information</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Conselho</td>
+            <td>Advice</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Música</td>
+            <td>Music</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❤️</td>
+            <td>Amor</td>
+            <td>Love</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏰</td>
+            <td>Tempo</td>
+            <td>Time</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🌤️</td>
+            <td>Clima</td>
+            <td>Weather</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📰</td>
+            <td>Notícias</td>
+            <td>News</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Non-Count Nouns todos os dias</td>
+            <td>I use Non-Count Nouns every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Non-Count Nouns é importante</td>
+            <td>Non-Count Nouns is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Non-Count Nouns</td>
+            <td>I understand Non-Count Nouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Non-Count Nouns no trabalho</td>
+            <td>Non-Count Nouns at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Non-Count Nouns em casa</td>
+            <td>Non-Count Nouns at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Non-Count Nouns?</td>
+            <td>What is Non-Count Nouns?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Non-Count Nouns</td>
+            <td>How to use Non-Count Nouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Non-Count Nouns</td>
+            <td>Learn Non-Count Nouns</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Non-Count Nouns é fácil</td>
+            <td>Non-Count Nouns is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Non-Count Nouns</td>
+            <td>Non-Count Nouns tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Non-Count Nouns</td>
+            <td>Be careful with Non-Count Nouns</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Non-Count Nouns funciona</td>
+            <td>Non-Count Nouns works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Non-Count Nouns corretamente</td>
+            <td>Use Non-Count Nouns correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Non-Count Nouns</td>
+            <td>Non-Count Nouns example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Non-Count Nouns prático</td>
+            <td>Practical Non-Count Nouns</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-some-any-a-lot">
+      <div class="lesson-header">
+        <h2>📊📦 Aula 10: Some / Any / A lot of</h2>
+        <p class="lesson-desc">Quantificadores</p>
+        <p class="lesson-meta">18 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">📊📦</div>
+          <h1>SOME / ANY / A LOT OF</h1>
+          <p class="subtitle">Falar de quantidades</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🍎 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que tem ALGUMAS maçãs:<br>"Eu tenho <strong>ALGUMAS</strong> maçãs."<br><br>Quando usar SOME, ANY ou A LOT OF?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>SOME</strong> = alguns/algum (frases <strong>AFIRMATIVAS</strong>):</div>
+          <div class="keyword">SOME</div>
+          <div class="keyword-after">I have SOME apples.</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>ANY</strong> = algum/nenhum (<strong>PERGUNTAS e NEGATIVAS</strong>):</div>
+          <div class="keyword">ANY</div>
+          <div class="keyword-after">Do you have ANY? / I don't have ANY.</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>A LOT OF</strong> = muito/muitos (<strong>QUALQUER FRASE</strong>):</div>
+          <div class="keyword">A LOT OF</div>
+          <div class="keyword-after">I have A LOT OF books.</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🍎 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I have <span class="hl-green">some</span> apples.</div>
+            <div class="q-tr">Eu tenho algumas maçãs.</div>
+            <div class="a"><strong>A:</strong> (afirmativo)</div>
+            <div class="a-tr">SOME em afirmativa</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">❓ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Do you have <span class="hl-orange">any</span> money?</div>
+            <div class="q-tr">Você tem algum dinheiro?</div>
+            <div class="a"><strong>A:</strong> (pergunta)</div>
+            <div class="a-tr">ANY em pergunta</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">❌ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I don't have <span class='hl-red'>any</span> problems.</div>
+            <div class="q-tr">Eu não tenho nenhum problema.</div>
+            <div class="a"><strong>A:</strong> (negativo)</div>
+            <div class="a-tr">ANY em negativa</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">✅ SOME - AFIRMATIVAS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🍎</td>
+                <td class="ex-en">I have <span class="hl-green">some</span> apples.</td>
+                <td class="ex-pt">Eu tenho algumas maçãs.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💧</td>
+                <td class="ex-en">I need <span class="hl-green">some</span> water.</td>
+                <td class="ex-pt">Eu preciso de um pouco de água.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💰</td>
+                <td class="ex-en">I have <span class="hl-green">some</span> money.</td>
+                <td class="ex-pt">Eu tenho algum dinheiro.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">❓ ANY - PERGUNTAS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">❓</td>
+                <td class="ex-en">Do you have <span class="hl-orange">any</span> questions?</td>
+                <td class="ex-pt">Você tem alguma pergunta?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">❓</td>
+                <td class="ex-en">Is there <span class="hl-orange">any</span> coffee?</td>
+                <td class="ex-pt">Tem algum café?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">❓</td>
+                <td class="ex-en">Are there <span class="hl-orange">any</span> problems?</td>
+                <td class="ex-pt">Tem algum problema?</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">📊 A LOT OF - MUITOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📚</td>
+                <td class="ex-en">I have <span class="hl-cyan">a lot of</span> books.</td>
+                <td class="ex-pt">Eu tenho muitos livros.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💰</td>
+                <td class="ex-en">He has <span class="hl-cyan">a lot of</span> money.</td>
+                <td class="ex-pt">Ele tem muito dinheiro.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👥</td>
+                <td class="ex-en">There are <span class="hl-cyan">a lot of</span> people.</td>
+                <td class="ex-pt">Tem muitas pessoas.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">💡 SOME EM OFERTAS</div>
+          <div class="slide-body">Exceção! Use SOME em perguntas que são <strong>ofertas</strong>:<br><br>Would you like <strong>some</strong> coffee?<br>Quer um café?<br><br>(Porque você espera "sim"!)</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Do you have <span class="hl-red">some</span> money?</div>
+              <div class="comp-note">Pergunta normal</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Do you have <span class="hl-green">any</span> money?</div>
+              <div class="comp-note">ANY em perguntas</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Perguntas normais = ANY!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Em perguntas, use:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) some</div>
+            
+              <div class="quiz-opt correct">B) any</div>
+            
+              <div class="quiz-opt ">C) a lot</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Quer um pouco de café?" (oferta):</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Do you want any coffee?</div>
+            
+              <div class="quiz-opt correct">B) Would you like some coffee?</div>
+            
+              <div class="quiz-opt ">C) You want coffee?</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (negativa):</div>
+          <div class="fill-sentence">I don't have _____ time.</div>
+          <div class="fill-answer">Resposta: <strong>any</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 17</div>
+          <div class="slide-icon">📝 RESUMO - QUANTIFICADORES</div>
+          <ul class="list-items">
+            <li>✅ <strong>SOME</strong> = afirmativas + ofertas</li><li>❓ <strong>ANY</strong> = perguntas + negativas</li><li>📊 <strong>A LOT OF</strong> = muito (qualquer frase)</li><li>☕ Ofertas: Would you like some...?</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 18</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🍎</td>
+            <td>Eu tenho algumas maçãs</td>
+            <td>I have some apples</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💧</td>
+            <td>Eu preciso de um pouco de água</td>
+            <td>I need some water</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Você tem algum dinheiro?</td>
+            <td>Do you have any money?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❌</td>
+            <td>Eu não tenho nenhum problema</td>
+            <td>I don't have any problems</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Eu tenho muitos livros</td>
+            <td>I have a lot of books</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💰</td>
+            <td>Ele tem muito dinheiro</td>
+            <td>He has a lot of money</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>☕</td>
+            <td>Quer um pouco de café?</td>
+            <td>Would you like some coffee?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Tem alguma pergunta?</td>
+            <td>Are there any questions?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👥</td>
+            <td>Tem muitas pessoas</td>
+            <td>There are a lot of people</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏰</td>
+            <td>Eu não tenho muito tempo</td>
+            <td>I don't have a lot of time</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Some / Any / A lot of todos os dias</td>
+            <td>I use Some / Any / A lot of every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Some / Any / A lot of é importante</td>
+            <td>Some / Any / A lot of is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Some / Any / A lot of</td>
+            <td>I understand Some / Any / A lot of</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Some / Any / A lot of no trabalho</td>
+            <td>Some / Any / A lot of at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Some / Any / A lot of em casa</td>
+            <td>Some / Any / A lot of at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Some / Any / A lot of?</td>
+            <td>What is Some / Any / A lot of?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Some / Any / A lot of</td>
+            <td>How to use Some / Any / A lot of</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Some / Any / A lot of</td>
+            <td>Learn Some / Any / A lot of</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Some / Any / A lot of é fácil</td>
+            <td>Some / Any / A lot of is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Some / Any / A lot of</td>
+            <td>Some / Any / A lot of tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Some / Any / A lot of</td>
+            <td>Be careful with Some / Any / A lot of</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Some / Any / A lot of funciona</td>
+            <td>Some / Any / A lot of works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Some / Any / A lot of corretamente</td>
+            <td>Use Some / Any / A lot of correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Some / Any / A lot of</td>
+            <td>Some / Any / A lot of example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Some / Any / A lot of prático</td>
+            <td>Practical Some / Any / A lot of</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+
+</body>
+</html>

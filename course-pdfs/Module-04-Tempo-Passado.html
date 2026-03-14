@@ -1,0 +1,3923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>UNLOCK 2026 — Módulo 4: Tempo Passado</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a2e;
+    background: #fff;
+  }
+  .module-cover {
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 3px solid #0d47a1;
+    margin-bottom: 30px;
+    page-break-after: always;
+  }
+  .module-cover h1 {
+    font-size: 28pt;
+    color: #0d47a1;
+    margin-bottom: 8px;
+  }
+  .module-cover .module-sub {
+    font-size: 14pt;
+    color: #555;
+  }
+  .module-cover .module-stats {
+    margin-top: 30px;
+    font-size: 12pt;
+    color: #777;
+  }
+  .toc { margin-bottom: 30px; page-break-after: always; }
+  .toc h2 { font-size: 18pt; color: #0d47a1; margin-bottom: 15px; border-bottom: 2px solid #0d47a1; padding-bottom: 5px; }
+  .toc-item { padding: 6px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; }
+  .toc-title { font-weight: 600; }
+  .toc-meta { color: #888; font-size: 10pt; }
+
+  .lesson { margin-bottom: 20px; }
+  .lesson-header {
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  .lesson-header h2 { font-size: 16pt; margin-bottom: 4px; }
+  .lesson-desc { font-size: 11pt; opacity: 0.9; }
+  .lesson-meta { font-size: 9pt; opacity: 0.7; margin-top: 4px; }
+
+  .slide {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    background: #fafafa;
+  }
+  .slide-num {
+    font-size: 8pt;
+    color: #aaa;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+  .slide-icon {
+    font-weight: 700;
+    font-size: 12pt;
+    color: #0d47a1;
+    margin-bottom: 6px;
+  }
+  .slide-body { font-size: 11pt; }
+
+  /* Title slide */
+  .slide-title {
+    text-align: center;
+    background: #e3f2fd;
+    border-color: #90caf9;
+    padding: 20px;
+  }
+  .slide-title .big-emoji { font-size: 30pt; }
+  .slide-title h1 { font-size: 22pt; color: #0d47a1; margin: 5px 0; }
+  .slide-title .subtitle { color: #555; font-size: 12pt; }
+
+  /* Situation */
+  .slide-situation { background: #f3e5f5; border-color: #ce93d8; }
+
+  /* Rule */
+  .slide-rule { background: #e0f7fa; border-color: #80deea; }
+  .keyword {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #00838f;
+    text-align: center;
+    margin: 8px 0 4px;
+  }
+  .keyword-after { text-align: center; font-size: 10pt; color: #666; font-style: italic; }
+
+  /* Tip */
+  .slide-tip { background: #fff3e0; border-color: #ffb74d; }
+
+  /* Example */
+  .slide-example { background: #e8f5e9; border-color: #a5d6a7; }
+  .qa { padding: 5px 0; }
+  .q { font-size: 12pt; font-weight: 600; }
+  .q-tr { font-size: 10pt; color: #666; margin-bottom: 4px; }
+  .a { font-size: 12pt; }
+  .a-tr { font-size: 10pt; color: #666; }
+
+  /* Examples table */
+  .examples-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .examples-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+  .ex-emoji { width: 30px; text-align: center; }
+  .ex-en { font-weight: 600; }
+  .ex-pt { color: #666; }
+
+  /* Comparison */
+  .slide-comparison { background: #fce4ec; border-color: #ef9a9a; }
+  .comp-grid { display: flex; gap: 10px; margin: 8px 0; align-items: stretch; }
+  .comp-left, .comp-right {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #ddd;
+  }
+  .comp-left { border-left: 4px solid #e53935; }
+  .comp-right { border-left: 4px solid #43a047; }
+  .comp-vs { display: flex; align-items: center; font-weight: 900; color: #999; font-size: 10pt; }
+  .comp-label { font-weight: 700; font-size: 10pt; margin-bottom: 4px; }
+  .comp-text { font-size: 11pt; }
+  .comp-note { font-size: 9pt; color: #777; margin-top: 4px; }
+  .comp-explanation { font-size: 10pt; color: #444; background: #fff; padding: 8px; border-radius: 4px; margin-top: 6px; border: 1px dashed #ccc; }
+
+  /* Quiz */
+  .slide-quiz { background: #e8eaf6; border-color: #9fa8da; }
+  .quiz-question { font-size: 12pt; font-weight: 600; margin-bottom: 8px; }
+  .quiz-opt { padding: 4px 10px; margin: 3px 0; border-radius: 4px; font-size: 11pt; }
+  .quiz-opt.correct { background: #c8e6c9; font-weight: 700; border-left: 4px solid #43a047; }
+
+  /* Fill blank */
+  .slide-fill { background: #fff9c4; border-color: #fff176; }
+  .fill-prompt { font-weight: 600; margin-bottom: 4px; }
+  .fill-sentence { font-size: 14pt; font-weight: 700; margin: 6px 0; }
+  .fill-answer { font-size: 11pt; color: #2e7d32; }
+
+  /* List */
+  .slide-list { background: #fffde7; border-color: #ffd54f; }
+  .list-items { list-style: none; padding: 0; }
+  .list-items li { padding: 3px 0; font-size: 11pt; }
+
+  /* End */
+  .slide-end { text-align: center; background: #e8f5e9; border-color: #66bb6a; padding: 15px; }
+  .end-text { font-size: 16pt; font-weight: 700; color: #2e7d32; }
+
+  /* Vocabulary */
+  .vocab-section {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    break-inside: avoid;
+  }
+  .vocab-section h3 { font-size: 13pt; color: #0d47a1; margin-bottom: 8px; }
+  .vocab-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .vocab-table th {
+    background: #0d47a1;
+    color: #fff;
+    padding: 5px 8px;
+    text-align: left;
+    font-size: 9pt;
+  }
+  .vocab-table td { padding: 4px 8px; border-bottom: 1px solid #e0e0e0; }
+  .vocab-table tr:nth-child(even) { background: #fafafa; }
+
+  .page-break { page-break-after: always; }
+
+  /* Notes section for editing */
+  .notes-section {
+    margin-top: 20px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 100px;
+  }
+  .notes-section h4 { color: #999; font-size: 10pt; margin-bottom: 10px; }
+  .notes-lines {
+    background: repeating-linear-gradient(
+      transparent, transparent 24px, #e0e0e0 24px, #e0e0e0 25px
+    );
+    min-height: 75px;
+  }
+</style>
+</head>
+<body>
+
+<div class="module-cover">
+  <h1>UNLOCK 2026</h1>
+  <div class="module-sub">Módulo 4: Tempo Passado</div>
+  <div class="module-stats">10 aulas | 164 slides | 250 palavras</div>
+</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  
+    <div class="toc-item">
+      <span class="toc-title">⏪📚 1. PAST SIMPLE (Intro) — Passado simples - introdução</span>
+      <span class="toc-meta">17 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">✅➕ 2. Regular Verbs (-ED) — Verbos regulares</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">❌🔄 3. Irregular Verbs 1 — go, do, see</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">❌🔄 4. Irregular Verbs 2 — eat, have, make</span>
+      <span class="toc-meta">17 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">❓⏪ 5. DID (Questions) — Perguntas no passado</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">❌⏪ 6. DIDN'T (Negative) — Negação no passado</span>
+      <span class="toc-meta">17 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">📅⏪ 7. Past + Time Words — yesterday, last...</span>
+      <span class="toc-meta">17 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">💼⏪ 8. Past at Work — Passado no trabalho</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🚨⏪ 9. Past in Emergencies — Passado em emergências</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">📖⏪ 10. Past Story (Basic) — Contar algo simples</span>
+      <span class="toc-meta">16 slides / 25 vocab</span>
+    </div>
+</div>
+
+
+    <div class="lesson" id="lesson-past-simple-intro">
+      <div class="lesson-header">
+        <h2>⏪📚 Aula 1: PAST SIMPLE (Intro)</h2>
+        <p class="lesson-desc">Passado simples - introdução</p>
+        <p class="lesson-meta">17 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">⏪📚</div>
+          <h1>PAST SIMPLE</h1>
+          <p class="subtitle">Falar sobre o passado</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🍽️ SITUAÇÃO</div>
+          <div class="slide-body">Você quer contar o que fez ontem:<br>"Eu <strong>COMI</strong> pizza."<br><br>Como falar sobre o <strong>PASSADO</strong>?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">No passado, os verbos <strong>MUDAM DE FORMA</strong>:</div>
+          <div class="keyword">PAST SIMPLE</div>
+          <div class="keyword-after">Ontem / Semana passada / Ano passado</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗓️ QUANDO USAR?</div>
+          <div class="slide-body">Ações <strong>COMPLETAS</strong> no passado:<br><br>• Yesterday (ontem)<br>• Last week/month/year<br>• In 2020<br>• When I was young</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🍽️ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">ate</span> pizza.</div>
+            <div class="q-tr">Eu comi pizza.</div>
+            <div class="a"><strong>A:</strong> (eat → ate)</div>
+            <div class="a-tr">Verbo mudou!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🏠 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">went</span> home.</div>
+            <div class="q-tr">Eu fui pra casa.</div>
+            <div class="a"><strong>A:</strong> (go → went)</div>
+            <div class="a-tr">Verbo mudou!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">👀 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">saw</span> him.</div>
+            <div class="q-tr">Eu vi ele.</div>
+            <div class="a"><strong>A:</strong> (see → saw)</div>
+            <div class="a-tr">Verbo mudou!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📊 DOIS TIPOS DE VERBOS</div>
+          <ul class="list-items">
+            <li>✅ <strong>REGULARES:</strong> Adiciona -ED (work → worked)</li><li>❌ <strong>IRREGULARES:</strong> Mudam totalmente (go → went)</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔄 VERBOS IRREGULARES COMUNS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🗣️</td>
+                <td class="ex-en">say → <span class="hl-purple">said</span></td>
+                <td class="ex-pt">dizer → disse</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🧠</td>
+                <td class="ex-en">think → <span class="hl-purple">thought</span></td>
+                <td class="ex-pt">pensar → pensei</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📖</td>
+                <td class="ex-en">read → <span class="hl-purple">read</span></td>
+                <td class="ex-pt">ler → li (mesma forma!)</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💤</td>
+                <td class="ex-en">sleep → <span class="hl-purple">slept</span></td>
+                <td class="ex-pt">dormir → dormi</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 BOA NOTÍCIA!</div>
+          <div class="slide-body">No passado, o verbo é <strong>IGUAL</strong> para todas as pessoas!<br><br>I went / You went / He went / She went / We went / They went</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⏰ PRESENTE vs PASSADO ⏪</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">⏰ PRESENTE</div>
+              <div class="comp-text">I <span class="hl-cyan">go</span> home.</div>
+              <div class="comp-note">Vou (agora/sempre)</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">⏪ PASSADO</div>
+              <div class="comp-text">I <span class="hl-purple">went</span> home.</div>
+              <div class="comp-note">Fui (ontem/antes)</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Presente = hábito | Passado = ação completa</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I goed home.</div>
+              <div class="comp-note">GO é irregular!</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I went home.</div>
+              <div class="comp-note">Forma correta</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Verbos irregulares NÃO usam -ED!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Go" no passado:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) goed</div>
+            
+              <div class="quiz-opt correct">B) went</div>
+            
+              <div class="quiz-opt ">C) gone</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu comi" em inglês:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I eated</div>
+            
+              <div class="quiz-opt correct">B) I ate</div>
+            
+              <div class="quiz-opt ">C) I eaten</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (ver no passado):</div>
+          <div class="fill-sentence">I _____ the movie yesterday.</div>
+          <div class="fill-answer">Resposta: <strong>saw</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">📝 RESUMO - PAST SIMPLE</div>
+          <ul class="list-items">
+            <li>⏪ Para ações <strong>COMPLETAS</strong> no passado</li><li>✅ Regulares: verbo + ED</li><li>❌ Irregulares: forma especial (go→went)</li><li>👥 Igual para todas as pessoas</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 17</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🍽️</td>
+            <td>Eu comi</td>
+            <td>I ate</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Eu fui</td>
+            <td>I went</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👀</td>
+            <td>Eu vi</td>
+            <td>I saw</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🗣️</td>
+            <td>Eu falei</td>
+            <td>I said</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🧠</td>
+            <td>Eu pensei</td>
+            <td>I thought</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Eu fiz</td>
+            <td>I did</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Eu li</td>
+            <td>I read</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✍️</td>
+            <td>Eu escrevi</td>
+            <td>I wrote</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💤</td>
+            <td>Eu dormi</td>
+            <td>I slept</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚗</td>
+            <td>Eu dirigi</td>
+            <td>I drove</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso PAST SIMPLE (Intro) todos os dias</td>
+            <td>I use PAST SIMPLE (Intro) every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>PAST SIMPLE (Intro) é importante</td>
+            <td>PAST SIMPLE (Intro) is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo PAST SIMPLE (Intro)</td>
+            <td>I understand PAST SIMPLE (Intro)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>PAST SIMPLE (Intro) no trabalho</td>
+            <td>PAST SIMPLE (Intro) at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>PAST SIMPLE (Intro) em casa</td>
+            <td>PAST SIMPLE (Intro) at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é PAST SIMPLE (Intro)?</td>
+            <td>What is PAST SIMPLE (Intro)?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar PAST SIMPLE (Intro)</td>
+            <td>How to use PAST SIMPLE (Intro)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender PAST SIMPLE (Intro)</td>
+            <td>Learn PAST SIMPLE (Intro)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>PAST SIMPLE (Intro) é fácil</td>
+            <td>PAST SIMPLE (Intro) is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de PAST SIMPLE (Intro)</td>
+            <td>PAST SIMPLE (Intro) tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com PAST SIMPLE (Intro)</td>
+            <td>Be careful with PAST SIMPLE (Intro)</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>PAST SIMPLE (Intro) funciona</td>
+            <td>PAST SIMPLE (Intro) works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar PAST SIMPLE (Intro) corretamente</td>
+            <td>Use PAST SIMPLE (Intro) correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de PAST SIMPLE (Intro)</td>
+            <td>PAST SIMPLE (Intro) example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>PAST SIMPLE (Intro) prático</td>
+            <td>Practical PAST SIMPLE (Intro)</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-regular-verbs-ed">
+      <div class="lesson-header">
+        <h2>✅➕ Aula 2: Regular Verbs (-ED)</h2>
+        <p class="lesson-desc">Verbos regulares</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">✅➕</div>
+          <h1>REGULAR VERBS</h1>
+          <p class="subtitle">Verbos com -ED</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💼 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que trabalhou ontem:<br>"Eu <strong>TRABALHEI</strong> ontem."<br><br>É só adicionar <strong>-ED</strong>!</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">A maioria dos verbos é <strong>REGULAR</strong>:</div>
+          <div class="keyword">VERBO + ED</div>
+          <div class="keyword-after">work → worked | call → called</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA DO -ED</div>
+          <div class="slide-body">Três sons diferentes:<br><br>• <strong>/t/</strong> após p, k, s, f: work<strong>ed</strong> (uórkt)<br>• <strong>/d/</strong> após vogais: play<strong>ed</strong> (pléid)<br>• <strong>/id/</strong> após t, d: want<strong>ed</strong> (uón-tid)</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">💼 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I work<span class="hl-green">ed</span> yesterday.</div>
+            <div class="q-tr">Eu trabalhei ontem.</div>
+            <div class="a"><strong>A:</strong> (work + ed)</div>
+            <div class="a-tr">Regular</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">📞 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> She call<span class="hl-green">ed</span> me.</div>
+            <div class="q-tr">Ela me ligou.</div>
+            <div class="a"><strong>A:</strong> (call + ed)</div>
+            <div class="a-tr">Regular</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">🎮 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> We play<span class="hl-green">ed</span> games.</div>
+            <div class="q-tr">Nós jogamos.</div>
+            <div class="a"><strong>A:</strong> (play + ed)</div>
+            <div class="a-tr">Regular</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">✅ VERBOS REGULARES COMUNS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">👀</td>
+                <td class="ex-en">watch → watch<span class="hl-green">ed</span></td>
+                <td class="ex-pt">assistir → assisti</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🧹</td>
+                <td class="ex-en">clean → clean<span class="hl-green">ed</span></td>
+                <td class="ex-pt">limpar → limpei</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🧑‍🍳</td>
+                <td class="ex-en">cook → cook<span class="hl-green">ed</span></td>
+                <td class="ex-pt">cozinhar → cozinhei</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🚶</td>
+                <td class="ex-en">walk → walk<span class="hl-green">ed</span></td>
+                <td class="ex-pt">andar → andei</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">📝 REGRAS DE ORTOGRAFIA</div>
+          <div class="slide-body">1️⃣ Termina em E: só + D<br>• like → lik<strong>ed</strong><br><br>2️⃣ Termina em consoante + Y: troca Y por IED<br>• study → stud<strong>ied</strong><br><br>3️⃣ Termina em CVC: dobra a última<br>• stop → sto<strong>pped</strong></div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">📝 CASOS ESPECIAIS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">❤️</td>
+                <td class="ex-en">like → lik<span class="hl-purple">ed</span></td>
+                <td class="ex-pt">Termina em E</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📚</td>
+                <td class="ex-en">study → stud<span class="hl-purple">ied</span></td>
+                <td class="ex-pt">Y vira IED</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🛑</td>
+                <td class="ex-en">stop → sto<span class="hl-purple">pped</span></td>
+                <td class="ex-pt">Dobra a consoante</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">✅</td>
+                <td class="ex-en">finish → finish<span class="hl-purple">ed</span></td>
+                <td class="ex-pt">Normal</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I studyed yesterday.</div>
+              <div class="comp-note">Y não fica assim</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I studied yesterday.</div>
+              <div class="comp-note">Y → IED</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Consoante + Y = troca por IED</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Play" no passado:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) plaied</div>
+            
+              <div class="quiz-opt correct">B) played</div>
+            
+              <div class="quiz-opt ">C) plaid</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Study" no passado:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) studyed</div>
+            
+              <div class="quiz-opt correct">B) studied</div>
+            
+              <div class="quiz-opt ">C) studyied</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (assistir no passado):</div>
+          <div class="fill-sentence">I _____ TV last night.</div>
+          <div class="fill-answer">Resposta: <strong>watched</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - VERBOS REGULARES</div>
+          <ul class="list-items">
+            <li>✅ Maioria: verbo + <strong>ED</strong></li><li>📝 Termina em E: só + D (liked)</li><li>🔄 Consoante + Y: vira IED (studied)</li><li>🗣️ Pronúncia: /t/, /d/, ou /id/</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>💼</td>
+            <td>Eu trabalhei</td>
+            <td>I worked</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📞</td>
+            <td>Ela ligou</td>
+            <td>She called</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Eu joguei</td>
+            <td>I played</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👀</td>
+            <td>Eu assisti</td>
+            <td>I watched</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🧹</td>
+            <td>Eu limpei</td>
+            <td>I cleaned</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🧑‍🍳</td>
+            <td>Eu cozinhei</td>
+            <td>I cooked</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚶</td>
+            <td>Eu andei</td>
+            <td>I walked</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🗣️</td>
+            <td>Eu conversei</td>
+            <td>I talked</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏳</td>
+            <td>Eu esperei</td>
+            <td>I waited</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu terminei</td>
+            <td>I finished</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Regular Verbs (-ED) todos os dias</td>
+            <td>I use Regular Verbs (-ED) every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Regular Verbs (-ED) é importante</td>
+            <td>Regular Verbs (-ED) is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Regular Verbs (-ED)</td>
+            <td>I understand Regular Verbs (-ED)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Regular Verbs (-ED) no trabalho</td>
+            <td>Regular Verbs (-ED) at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Regular Verbs (-ED) em casa</td>
+            <td>Regular Verbs (-ED) at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Regular Verbs (-ED)?</td>
+            <td>What is Regular Verbs (-ED)?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Regular Verbs (-ED)</td>
+            <td>How to use Regular Verbs (-ED)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Regular Verbs (-ED)</td>
+            <td>Learn Regular Verbs (-ED)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Regular Verbs (-ED) é fácil</td>
+            <td>Regular Verbs (-ED) is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Regular Verbs (-ED)</td>
+            <td>Regular Verbs (-ED) tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Regular Verbs (-ED)</td>
+            <td>Be careful with Regular Verbs (-ED)</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Regular Verbs (-ED) funciona</td>
+            <td>Regular Verbs (-ED) works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Regular Verbs (-ED) corretamente</td>
+            <td>Use Regular Verbs (-ED) correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Regular Verbs (-ED)</td>
+            <td>Regular Verbs (-ED) example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Regular Verbs (-ED) prático</td>
+            <td>Practical Regular Verbs (-ED)</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-irregular-verbs-1">
+      <div class="lesson-header">
+        <h2>❌🔄 Aula 3: Irregular Verbs 1</h2>
+        <p class="lesson-desc">go, do, see</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">❌🔄</div>
+          <h1>IRREGULAR VERBS 1</h1>
+          <p class="subtitle">go, do, see</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🏠 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que foi pra casa:<br>"Eu <strong>FUI</strong> pra casa."<br><br>Mas GO não vira "goed"...</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Alguns verbos são <strong>IRREGULARES</strong> - não usam -ED:</div>
+          <div class="keyword">IRREGULARES</div>
+          <div class="keyword-after">Precisam ser memorizados!</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ OS 3 MAIS IMPORTANTES</div>
+          <div class="slide-body"><strong>GO → WENT</strong> (ir → fui)<br><strong>DO → DID</strong> (fazer → fiz)<br><strong>SEE → SAW</strong> (ver → vi)<br><br>São os mais usados do inglês!</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🏠 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">went</span> home.</div>
+            <div class="q-tr">Eu fui pra casa.</div>
+            <div class="a"><strong>A:</strong> (go → went)</div>
+            <div class="a-tr">Irregular!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">📝 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">did</span> my homework.</div>
+            <div class="q-tr">Eu fiz meu dever.</div>
+            <div class="a"><strong>A:</strong> (do → did)</div>
+            <div class="a-tr">Irregular!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">👀 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">saw</span> him yesterday.</div>
+            <div class="q-tr">Eu vi ele ontem.</div>
+            <div class="a"><strong>A:</strong> (see → saw)</div>
+            <div class="a-tr">Irregular!</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">🚶 GO → WENT</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🏠</td>
+                <td class="ex-en">I <span class="hl-purple">went</span> home.</td>
+                <td class="ex-pt">Eu fui pra casa.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💼</td>
+                <td class="ex-en">I <span class="hl-purple">went</span> to work.</td>
+                <td class="ex-pt">Eu fui pro trabalho.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏪</td>
+                <td class="ex-en">She <span class="hl-purple">went</span> to the store.</td>
+                <td class="ex-pt">Ela foi à loja.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏫</td>
+                <td class="ex-en">We <span class="hl-purple">went</span> to school.</td>
+                <td class="ex-pt">Nós fomos à escola.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">📝 DO → DID</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">✅</td>
+                <td class="ex-en">I <span class="hl-cyan">did</span> it.</td>
+                <td class="ex-pt">Eu fiz isso.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📝</td>
+                <td class="ex-en">I <span class="hl-cyan">did</span> my homework.</td>
+                <td class="ex-pt">Eu fiz meu dever.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💪</td>
+                <td class="ex-en">He <span class="hl-cyan">did</span> his best.</td>
+                <td class="ex-pt">Ele fez o melhor.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🧹</td>
+                <td class="ex-en">She <span class="hl-cyan">did</span> the dishes.</td>
+                <td class="ex-pt">Ela lavou a louça.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">👀 SEE → SAW</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">👤</td>
+                <td class="ex-en">I <span class="hl-green">saw</span> him.</td>
+                <td class="ex-pt">Eu vi ele.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎬</td>
+                <td class="ex-en">I <span class="hl-green">saw</span> the movie.</td>
+                <td class="ex-pt">Eu vi o filme.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📰</td>
+                <td class="ex-en">I <span class="hl-green">saw</span> the news.</td>
+                <td class="ex-pt">Eu vi as notícias.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">❓</td>
+                <td class="ex-en">Did you <span class="hl-green">see</span> that?</td>
+                <td class="ex-pt">Você viu isso?</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I goed to work.</div>
+              <div class="comp-note">GO é irregular!</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I went to work.</div>
+              <div class="comp-note">GO → WENT</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Irregulares NÃO usam -ED!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "See" no passado:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) seed</div>
+            
+              <div class="quiz-opt ">B) seen</div>
+            
+              <div class="quiz-opt correct">C) saw</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu fui pra casa":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I goed home</div>
+            
+              <div class="quiz-opt correct">B) I went home</div>
+            
+              <div class="quiz-opt ">C) I gone home</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (fazer no passado):</div>
+          <div class="fill-sentence">I _____ my homework yesterday.</div>
+          <div class="fill-answer">Resposta: <strong>did</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - IRREGULARES 1</div>
+          <ul class="list-items">
+            <li>🚶 <strong>GO → WENT</strong> (ir → fui)</li><li>📝 <strong>DO → DID</strong> (fazer → fiz)</li><li>👀 <strong>SEE → SAW</strong> (ver → vi)</li><li>⚠️ NÃO usam -ED!</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🏠</td>
+            <td>Eu fui pra casa</td>
+            <td>I went home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Eu fui pro trabalho</td>
+            <td>I went to work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Eu fiz isso</td>
+            <td>I did this</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu fiz tudo</td>
+            <td>I did everything</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👀</td>
+            <td>Eu vi ele</td>
+            <td>I saw him</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Eu vi o filme</td>
+            <td>I saw the movie</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Onde você foi?</td>
+            <td>Where did you go?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que você fez?</td>
+            <td>What did you do?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Você viu isso?</td>
+            <td>Did you see this?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📍</td>
+            <td>Ele foi lá</td>
+            <td>He went there</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Irregular Verbs 1 todos os dias</td>
+            <td>I use Irregular Verbs 1 every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Irregular Verbs 1 é importante</td>
+            <td>Irregular Verbs 1 is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Irregular Verbs 1</td>
+            <td>I understand Irregular Verbs 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Irregular Verbs 1 no trabalho</td>
+            <td>Irregular Verbs 1 at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Irregular Verbs 1 em casa</td>
+            <td>Irregular Verbs 1 at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Irregular Verbs 1?</td>
+            <td>What is Irregular Verbs 1?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Irregular Verbs 1</td>
+            <td>How to use Irregular Verbs 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Irregular Verbs 1</td>
+            <td>Learn Irregular Verbs 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Irregular Verbs 1 é fácil</td>
+            <td>Irregular Verbs 1 is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Irregular Verbs 1</td>
+            <td>Irregular Verbs 1 tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Irregular Verbs 1</td>
+            <td>Be careful with Irregular Verbs 1</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Irregular Verbs 1 funciona</td>
+            <td>Irregular Verbs 1 works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Irregular Verbs 1 corretamente</td>
+            <td>Use Irregular Verbs 1 correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Irregular Verbs 1</td>
+            <td>Irregular Verbs 1 example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Irregular Verbs 1 prático</td>
+            <td>Practical Irregular Verbs 1</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-irregular-verbs-2">
+      <div class="lesson-header">
+        <h2>❌🔄 Aula 4: Irregular Verbs 2</h2>
+        <p class="lesson-desc">eat, have, make</p>
+        <p class="lesson-meta">17 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">❌🔄</div>
+          <h1>IRREGULAR VERBS 2</h1>
+          <p class="subtitle">eat, have, make</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🍕 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer o que comeu:<br>"Eu <strong>COMI</strong> pizza ontem."<br><br>EAT não vira "eated"...</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Mais 3 verbos <strong>ESSENCIAIS</strong> do dia a dia:</div>
+          <div class="keyword">IRREGULARES</div>
+          <div class="keyword-after">EAT, HAVE, MAKE</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ MEMORIZE ESTES</div>
+          <div class="slide-body"><strong>EAT → ATE</strong> (comer → comi)<br><strong>HAVE → HAD</strong> (ter → tive)<br><strong>MAKE → MADE</strong> (fazer → fiz)</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🍕 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">ate</span> pizza.</div>
+            <div class="q-tr">Eu comi pizza.</div>
+            <div class="a"><strong>A:</strong> (eat → ate)</div>
+            <div class="a-tr">Pronuncia "êit"</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">📦 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">had</span> a problem.</div>
+            <div class="q-tr">Eu tive um problema.</div>
+            <div class="a"><strong>A:</strong> (have → had)</div>
+            <div class="a-tr">Pronuncia "réd"</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">☕ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-purple">made</span> coffee.</div>
+            <div class="q-tr">Eu fiz café.</div>
+            <div class="a"><strong>A:</strong> (make → made)</div>
+            <div class="a-tr">Pronuncia "mêid"</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">🍽️ EAT → ATE</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🍕</td>
+                <td class="ex-en">I <span class="hl-purple">ate</span> pizza.</td>
+                <td class="ex-pt">Eu comi pizza.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🍳</td>
+                <td class="ex-en">I <span class="hl-purple">ate</span> breakfast.</td>
+                <td class="ex-pt">Eu tomei café da manhã.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🥗</td>
+                <td class="ex-en">She <span class="hl-purple">ate</span> lunch.</td>
+                <td class="ex-pt">Ela almoçou.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🍝</td>
+                <td class="ex-en">We <span class="hl-purple">ate</span> dinner.</td>
+                <td class="ex-pt">Nós jantamos.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">📦 HAVE → HAD</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">💭</td>
+                <td class="ex-en">I <span class="hl-cyan">had</span> an idea.</td>
+                <td class="ex-pt">Eu tive uma ideia.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🎉</td>
+                <td class="ex-en">We <span class="hl-cyan">had</span> fun.</td>
+                <td class="ex-pt">Nós nos divertimos.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">😷</td>
+                <td class="ex-en">He <span class="hl-cyan">had</span> a cold.</td>
+                <td class="ex-pt">Ele estava gripado.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">⏰</td>
+                <td class="ex-en">I <span class="hl-cyan">had</span> time.</td>
+                <td class="ex-pt">Eu tinha tempo.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">🛠️ MAKE → MADE</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">☕</td>
+                <td class="ex-en">I <span class="hl-green">made</span> coffee.</td>
+                <td class="ex-pt">Eu fiz café.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🍳</td>
+                <td class="ex-en">She <span class="hl-green">made</span> breakfast.</td>
+                <td class="ex-pt">Ela fez o café da manhã.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">😊</td>
+                <td class="ex-en">It <span class="hl-green">made</span> me happy.</td>
+                <td class="ex-pt">Isso me deixou feliz.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💰</td>
+                <td class="ex-en">He <span class="hl-green">made</span> money.</td>
+                <td class="ex-pt">Ele ganhou dinheiro.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body"><strong>ATE</strong> soa como "êit" (rima com "eight")<br><strong>HAD</strong> soa como "réd"<br><strong>MADE</strong> soa como "mêid"</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I eated pizza.</div>
+              <div class="comp-note">EAT é irregular!</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I ate pizza.</div>
+              <div class="comp-note">EAT → ATE</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Irregulares NÃO usam -ED!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Have" no passado:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) haved</div>
+            
+              <div class="quiz-opt ">B) has</div>
+            
+              <div class="quiz-opt correct">C) had</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu comi pizza":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I eated pizza</div>
+            
+              <div class="quiz-opt correct">B) I ate pizza</div>
+            
+              <div class="quiz-opt ">C) I eaten pizza</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (fazer no passado):</div>
+          <div class="fill-sentence">She _____ coffee this morning.</div>
+          <div class="fill-answer">Resposta: <strong>made</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">📝 RESUMO - IRREGULARES 2</div>
+          <ul class="list-items">
+            <li>🍽️ <strong>EAT → ATE</strong> (comer → comi)</li><li>📦 <strong>HAVE → HAD</strong> (ter → tive)</li><li>🛠️ <strong>MAKE → MADE</strong> (fazer → fiz)</li><li>⚠️ NÃO usam -ED!</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 17</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🍕</td>
+            <td>Eu comi pizza</td>
+            <td>I ate pizza</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍳</td>
+            <td>Eu tomei café da manhã</td>
+            <td>I ate breakfast</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📦</td>
+            <td>Eu tive um problema</td>
+            <td>I had a problem</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎉</td>
+            <td>Eu me diverti</td>
+            <td>I had fun</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🛠️</td>
+            <td>Eu fiz isso</td>
+            <td>I made this</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>☕</td>
+            <td>Eu fiz café</td>
+            <td>I made coffee</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que você comeu?</td>
+            <td>What did you eat?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Você tinha isso?</td>
+            <td>Did you have this?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Quem fez isso?</td>
+            <td>Who made this?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🤒</td>
+            <td>Ele teve febre</td>
+            <td>He had a fever</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Irregular Verbs 2 todos os dias</td>
+            <td>I use Irregular Verbs 2 every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Irregular Verbs 2 é importante</td>
+            <td>Irregular Verbs 2 is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Irregular Verbs 2</td>
+            <td>I understand Irregular Verbs 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Irregular Verbs 2 no trabalho</td>
+            <td>Irregular Verbs 2 at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Irregular Verbs 2 em casa</td>
+            <td>Irregular Verbs 2 at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Irregular Verbs 2?</td>
+            <td>What is Irregular Verbs 2?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Irregular Verbs 2</td>
+            <td>How to use Irregular Verbs 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Irregular Verbs 2</td>
+            <td>Learn Irregular Verbs 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Irregular Verbs 2 é fácil</td>
+            <td>Irregular Verbs 2 is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Irregular Verbs 2</td>
+            <td>Irregular Verbs 2 tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Irregular Verbs 2</td>
+            <td>Be careful with Irregular Verbs 2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Irregular Verbs 2 funciona</td>
+            <td>Irregular Verbs 2 works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Irregular Verbs 2 corretamente</td>
+            <td>Use Irregular Verbs 2 correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Irregular Verbs 2</td>
+            <td>Irregular Verbs 2 example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Irregular Verbs 2 prático</td>
+            <td>Practical Irregular Verbs 2</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-did-questions">
+      <div class="lesson-header">
+        <h2>❓⏪ Aula 5: DID (Questions)</h2>
+        <p class="lesson-desc">Perguntas no passado</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">❓⏪</div>
+          <h1>DID (Questions)</h1>
+          <p class="subtitle">Perguntas no passado</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🍕 SITUAÇÃO</div>
+          <div class="slide-body">Você quer perguntar se alguém comeu:<br>"Você <strong>COMEU</strong>?"<br><br>No passado, usamos <strong>DID</strong>!</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Para perguntar no passado, use <strong>DID</strong>:</div>
+          <div class="keyword">DID + sujeito + verbo BASE</div>
+          <div class="keyword-after">Did you go? Did she eat?</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⚠️ REGRA DE OURO</div>
+          <div class="slide-body">Com DID, o verbo volta pra forma <strong>BASE</strong>!<br><br>❌ Did you <strong>went</strong>?<br>✅ Did you <strong>go</strong>?<br><br>O DID já indica passado!</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🏠 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">Did</span> you go home?</div>
+            <div class="q-tr">Você foi pra casa?</div>
+            <div class="a"><strong>A:</strong> Yes, I did.</div>
+            <div class="a-tr">Resposta curta</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🍽️ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">Did</span> she eat?</div>
+            <div class="q-tr">Ela comeu?</div>
+            <div class="a"><strong>A:</strong> No, she didn't.</div>
+            <div class="a-tr">Resposta curta</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">👀 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">Did</span> you see that?</div>
+            <div class="q-tr">Você viu isso?</div>
+            <div class="a"><strong>A:</strong> Yes, I did!</div>
+            <div class="a-tr">Note: SEE, não SAW</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">❓ PERGUNTAS COMUNS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">💤</td>
+                <td class="ex-en"><span class="hl-cyan">Did</span> you sleep well?</td>
+                <td class="ex-pt">Você dormiu bem?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📞</td>
+                <td class="ex-en"><span class="hl-cyan">Did</span> he call?</td>
+                <td class="ex-pt">Ele ligou?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🤔</td>
+                <td class="ex-en"><span class="hl-cyan">Did</span> you understand?</td>
+                <td class="ex-pt">Você entendeu?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💼</td>
+                <td class="ex-en"><span class="hl-cyan">Did</span> you work yesterday?</td>
+                <td class="ex-pt">Você trabalhou ontem?</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">❓ PERGUNTAS COM WH-</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">❓</td>
+                <td class="ex-en"><span class="hl-purple">What did</span> you do?</td>
+                <td class="ex-pt">O que você fez?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📍</td>
+                <td class="ex-en"><span class="hl-purple">Where did</span> you go?</td>
+                <td class="ex-pt">Onde você foi?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">⏰</td>
+                <td class="ex-en"><span class="hl-purple">When did</span> you arrive?</td>
+                <td class="ex-pt">Quando você chegou?</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🤷</td>
+                <td class="ex-en"><span class="hl-purple">Why did</span> you do that?</td>
+                <td class="ex-pt">Por que você fez isso?</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 RESPOSTAS CURTAS</div>
+          <div class="slide-body"><strong>Yes, I did.</strong> = Sim.<br><strong>No, I didn't.</strong> = Não.<br><br>Mais natural que "Yes, I went."</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Did you saw?</div>
+              <div class="comp-note">Verbo no passado com DID</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Did you see?</div>
+              <div class="comp-note">Verbo na forma base</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Com DID, verbo fica na <strong>FORMA BASE</strong>!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Você viu?":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Did you saw?</div>
+            
+              <div class="quiz-opt correct">B) Did you see?</div>
+            
+              <div class="quiz-opt ">C) Do you saw?</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "O que você fez?":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) What you did?</div>
+            
+              <div class="quiz-opt correct">B) What did you do?</div>
+            
+              <div class="quiz-opt ">C) What did you did?</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete a pergunta:</div>
+          <div class="fill-sentence">_____ you sleep well last night?</div>
+          <div class="fill-answer">Resposta: <strong>Did</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - DID (Perguntas)</div>
+          <ul class="list-items">
+            <li>❓ Estrutura: DID + sujeito + verbo BASE</li><li>⚠️ Verbo na forma base (não no passado!)</li><li>✅ Respostas: Yes, I did / No, I didn't</li><li>📝 WH + DID: What did you do?</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🏠</td>
+            <td>Você foi pra casa?</td>
+            <td>Did you go home?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍽️</td>
+            <td>Ela comeu?</td>
+            <td>Did she eat?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👀</td>
+            <td>Você viu?</td>
+            <td>Did you see?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📞</td>
+            <td>Ele ligou?</td>
+            <td>Did he call?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Você trabalhou?</td>
+            <td>Did you work?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💤</td>
+            <td>Você dormiu bem?</td>
+            <td>Did you sleep well?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que aconteceu?</td>
+            <td>What happened?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Quando você chegou?</td>
+            <td>When did you arrive?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Como foi?</td>
+            <td>How did it go?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>Por que você fez isso?</td>
+            <td>Why did you do that?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso DID (Questions) todos os dias</td>
+            <td>I use DID (Questions) every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>DID (Questions) é importante</td>
+            <td>DID (Questions) is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo DID (Questions)</td>
+            <td>I understand DID (Questions)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>DID (Questions) no trabalho</td>
+            <td>DID (Questions) at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>DID (Questions) em casa</td>
+            <td>DID (Questions) at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é DID (Questions)?</td>
+            <td>What is DID (Questions)?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar DID (Questions)</td>
+            <td>How to use DID (Questions)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender DID (Questions)</td>
+            <td>Learn DID (Questions)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>DID (Questions) é fácil</td>
+            <td>DID (Questions) is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de DID (Questions)</td>
+            <td>DID (Questions) tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com DID (Questions)</td>
+            <td>Be careful with DID (Questions)</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>DID (Questions) funciona</td>
+            <td>DID (Questions) works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar DID (Questions) corretamente</td>
+            <td>Use DID (Questions) correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de DID (Questions)</td>
+            <td>DID (Questions) example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>DID (Questions) prático</td>
+            <td>Practical DID (Questions)</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-didnt-negative">
+      <div class="lesson-header">
+        <h2>❌⏪ Aula 6: DIDN'T (Negative)</h2>
+        <p class="lesson-desc">Negação no passado</p>
+        <p class="lesson-meta">17 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">❌⏪</div>
+          <h1>DIDN'T</h1>
+          <p class="subtitle">Negar no passado</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🏠 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer que NÃO foi pra casa:<br>"Eu <strong>NÃO FUI</strong> pra casa."<br><br>No passado, usamos <strong>DIDN'T</strong>!</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body"><strong>DIDN'T</strong> (did not) para <strong>NEGAR</strong> no passado:</div>
+          <div class="keyword">DIDN'T + verbo BASE</div>
+          <div class="keyword-after">I didn't go / She didn't see</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⚠️ REGRA DE OURO</div>
+          <div class="slide-body">Com DIDN'T, o verbo volta pra forma <strong>BASE</strong>!<br><br>❌ I didn't <strong>went</strong>.<br>✅ I didn't <strong>go</strong>.<br><br>O DIDN'T já indica passado!</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body"><strong>DIDN'T</strong> soa como "DÍDNT"<br><br>O D final é bem suave!</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🏠 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class='hl-red'>didn't</span> go home.</div>
+            <div class="q-tr">Eu não fui pra casa.</div>
+            <div class="a"><strong>A:</strong> (negação)</div>
+            <div class="a-tr">GO, não WENT</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">👀 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> She <span class='hl-red'>didn't</span> see me.</div>
+            <div class="q-tr">Ela não me viu.</div>
+            <div class="a"><strong>A:</strong> (negação)</div>
+            <div class="a-tr">SEE, não SAW</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">🤷 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class='hl-red'>didn't</span> know.</div>
+            <div class="q-tr">Eu não sabia.</div>
+            <div class="a"><strong>A:</strong> (negação)</div>
+            <div class="a-tr">KNOW, não KNEW</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">❌ NEGAÇÕES COMUNS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🍽️</td>
+                <td class="ex-en">I <span class='hl-red'>didn't</span> eat.</td>
+                <td class="ex-pt">Eu não comi.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📞</td>
+                <td class="ex-en">He <span class='hl-red'>didn't</span> call.</td>
+                <td class="ex-pt">Ele não ligou.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💼</td>
+                <td class="ex-en">I <span class='hl-red'>didn't</span> work.</td>
+                <td class="ex-pt">Eu não trabalhei.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🤔</td>
+                <td class="ex-en">I <span class='hl-red'>didn't</span> understand.</td>
+                <td class="ex-pt">Eu não entendi.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">❌ MAIS NEGAÇÕES</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">💭</td>
+                <td class="ex-en">I <span class='hl-red'>didn't</span> want to go.</td>
+                <td class="ex-pt">Eu não queria ir.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">⏰</td>
+                <td class="ex-en">I <span class='hl-red'>didn't</span> have time.</td>
+                <td class="ex-pt">Eu não tinha tempo.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💰</td>
+                <td class="ex-en">We <span class='hl-red'>didn't</span> have money.</td>
+                <td class="ex-pt">Não tínhamos dinheiro.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🚗</td>
+                <td class="ex-en">She <span class='hl-red'>didn't</span> drive.</td>
+                <td class="ex-pt">Ela não dirigiu.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">💡 IGUAL PARA TODOS</div>
+          <div class="slide-body">DIDN'T é igual para todas as pessoas!<br><br>I didn't / You didn't / He didn't / She didn't / We didn't / They didn't</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I didn't went.</div>
+              <div class="comp-note">Verbo no passado com DIDN'T</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I didn't go.</div>
+              <div class="comp-note">Verbo na forma base</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Com DIDN'T, verbo fica na <strong>FORMA BASE</strong>!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu não vi":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I didn't saw</div>
+            
+              <div class="quiz-opt correct">B) I didn't see</div>
+            
+              <div class="quiz-opt ">C) I not saw</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Ele não sabia":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) He didn't knew</div>
+            
+              <div class="quiz-opt correct">B) He didn't know</div>
+            
+              <div class="quiz-opt ">C) He not know</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">I _____ understand the question.</div>
+          <div class="fill-answer">Resposta: <strong>didn't</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">📝 RESUMO - DIDN'T</div>
+          <ul class="list-items">
+            <li>❌ <strong>DIDN'T</strong> = did not (negação no passado)</li><li>🔤 Estrutura: DIDN'T + verbo BASE</li><li>⚠️ Verbo na forma base (não no passado!)</li><li>👥 Igual para todas as pessoas</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 17</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🏠</td>
+            <td>Eu não fui</td>
+            <td>I didn't go</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👀</td>
+            <td>Ela não me viu</td>
+            <td>She didn't see me</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍽️</td>
+            <td>Eu não comi</td>
+            <td>I didn't eat</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📞</td>
+            <td>Ele não ligou</td>
+            <td>He didn't call</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Eu não trabalhei</td>
+            <td>I didn't work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🤔</td>
+            <td>Eu não entendi</td>
+            <td>I didn't understand</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🤷</td>
+            <td>Eu não sabia</td>
+            <td>I didn't know</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💭</td>
+            <td>Eu não queria</td>
+            <td>I didn't want</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏰</td>
+            <td>Eu não tive tempo</td>
+            <td>I didn't have time</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💰</td>
+            <td>Eu não tinha dinheiro</td>
+            <td>I didn't have money</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Negar no passado todos os dias</td>
+            <td>I use Negar no passado every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Negar no passado é importante</td>
+            <td>Negar no passado is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Negar no passado</td>
+            <td>I understand Negar no passado</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Negar no passado no trabalho</td>
+            <td>Negar no passado at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Negar no passado em casa</td>
+            <td>Negar no passado at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Negar no passado?</td>
+            <td>What is Negar no passado?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Negar no passado</td>
+            <td>How to use Negar no passado</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Negar no passado</td>
+            <td>Learn Negar no passado</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Negar no passado é fácil</td>
+            <td>Negar no passado is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Negar no passado</td>
+            <td>Negar no passado tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Negar no passado</td>
+            <td>Be careful with Negar no passado</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Negar no passado funciona</td>
+            <td>Negar no passado works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Negar no passado corretamente</td>
+            <td>Use Negar no passado correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Negar no passado</td>
+            <td>Negar no passado example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Negar no passado prático</td>
+            <td>Practical Negar no passado</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-past-time-words">
+      <div class="lesson-header">
+        <h2>📅⏪ Aula 7: Past + Time Words</h2>
+        <p class="lesson-desc">yesterday, last...</p>
+        <p class="lesson-meta">17 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">📅⏪</div>
+          <h1>TIME WORDS</h1>
+          <p class="subtitle">Palavras de tempo no passado</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">📅 SITUAÇÃO</div>
+          <div class="slide-body">Você quer dizer <strong>QUANDO</strong> algo aconteceu:<br>"Ontem", "Semana passada", "Há 2 horas"<br><br>Como indicar tempo no passado?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Palavras que indicam <strong>TEMPO PASSADO</strong>:</div>
+          <div class="keyword">TIME WORDS</div>
+          <div class="keyword-after">yesterday, last..., ...ago</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ AS 3 PRINCIPAIS</div>
+          <div class="slide-body"><strong>YESTERDAY</strong> = ontem<br><strong>LAST + tempo</strong> = último/passado<br><strong>tempo + AGO</strong> = há X tempo</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📅 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I saw him <span class="hl-cyan">yesterday</span>.</div>
+            <div class="q-tr">Eu vi ele ontem.</div>
+            <div class="a"><strong>A:</strong> (ontem)</div>
+            <div class="a-tr">Dia anterior</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">📆 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I went there <span class="hl-cyan">last week</span>.</div>
+            <div class="q-tr">Eu fui lá semana passada.</div>
+            <div class="a"><strong>A:</strong> (semana passada)</div>
+            <div class="a-tr">LAST + período</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">⏰ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I arrived 2 hours <span class="hl-cyan">ago</span>.</div>
+            <div class="q-tr">Cheguei há 2 horas.</div>
+            <div class="a"><strong>A:</strong> (há X tempo)</div>
+            <div class="a-tr">Tempo + AGO</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📅 YESTERDAY (Ontem)</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📅</td>
+                <td class="ex-en">I worked <span class="hl-cyan">yesterday</span>.</td>
+                <td class="ex-pt">Eu trabalhei ontem.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🌙</td>
+                <td class="ex-en"><span class="hl-cyan">Yesterday</span> night</td>
+                <td class="ex-pt">Ontem à noite</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🌅</td>
+                <td class="ex-en"><span class="hl-cyan">Yesterday</span> morning</td>
+                <td class="ex-pt">Ontem de manhã</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">📆 LAST + PERÍODO</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🌙</td>
+                <td class="ex-en"><span class="hl-purple">Last</span> night</td>
+                <td class="ex-pt">Ontem à noite</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📆</td>
+                <td class="ex-en"><span class="hl-purple">Last</span> week</td>
+                <td class="ex-pt">Semana passada</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📆</td>
+                <td class="ex-en"><span class="hl-purple">Last</span> month</td>
+                <td class="ex-pt">Mês passado</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📆</td>
+                <td class="ex-en"><span class="hl-purple">Last</span> year</td>
+                <td class="ex-pt">Ano passado</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">⏰ TEMPO + AGO</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">⏰</td>
+                <td class="ex-en">2 hours <span class="hl-green">ago</span></td>
+                <td class="ex-pt">Há 2 horas</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📅</td>
+                <td class="ex-en">3 days <span class="hl-green">ago</span></td>
+                <td class="ex-pt">Há 3 dias</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📆</td>
+                <td class="ex-en">A week <span class="hl-green">ago</span></td>
+                <td class="ex-pt">Há uma semana</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📆</td>
+                <td class="ex-en">2 years <span class="hl-green">ago</span></td>
+                <td class="ex-pt">Há 2 anos</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ AGO - POSIÇÃO</div>
+          <div class="slide-body">AGO sempre vem <strong>DEPOIS</strong> do tempo:<br><br>❌ Ago 3 days<br>✅ 3 days ago<br><br>Diferente do português!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">3 days before</div>
+              <div class="comp-note">BEFORE não funciona assim</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">3 days ago</div>
+              <div class="comp-note">AGO para passado</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Para "há X tempo" use <strong>AGO</strong>!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Há 3 dias":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) 3 days before</div>
+            
+              <div class="quiz-opt correct">B) 3 days ago</div>
+            
+              <div class="quiz-opt ">C) before 3 days</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Ano passado":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Past year</div>
+            
+              <div class="quiz-opt correct">B) Last year</div>
+            
+              <div class="quiz-opt ">C) Year ago</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">I saw her 2 days _____.</div>
+          <div class="fill-answer">Resposta: <strong>ago</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 16</div>
+          <div class="slide-icon">📝 RESUMO - TIME WORDS</div>
+          <ul class="list-items">
+            <li>📅 <strong>YESTERDAY</strong> = ontem</li><li>📆 <strong>LAST</strong> + período (week/month/year)</li><li>⏰ Tempo + <strong>AGO</strong> = há X tempo</li><li>⚠️ AGO vem DEPOIS: 3 days ago</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 17</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📅</td>
+            <td>Ontem</td>
+            <td>Yesterday</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📆</td>
+            <td>Semana passada</td>
+            <td>Last week</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📆</td>
+            <td>Mês passado</td>
+            <td>Last month</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📆</td>
+            <td>Ano passado</td>
+            <td>Last year</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🌙</td>
+            <td>Ontem à noite</td>
+            <td>Last night</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏰</td>
+            <td>Há 2 horas</td>
+            <td>2 hours ago</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📅</td>
+            <td>Há 3 dias</td>
+            <td>3 days ago</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📆</td>
+            <td>Há uma semana</td>
+            <td>A week ago</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📅</td>
+            <td>Anteontem</td>
+            <td>The day before yesterday</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🕐</td>
+            <td>Naquele dia</td>
+            <td>That day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Past + Time Words todos os dias</td>
+            <td>I use Past + Time Words every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Past + Time Words é importante</td>
+            <td>Past + Time Words is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Past + Time Words</td>
+            <td>I understand Past + Time Words</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Past + Time Words no trabalho</td>
+            <td>Past + Time Words at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Past + Time Words em casa</td>
+            <td>Past + Time Words at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Past + Time Words?</td>
+            <td>What is Past + Time Words?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Past + Time Words</td>
+            <td>How to use Past + Time Words</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Past + Time Words</td>
+            <td>Learn Past + Time Words</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Past + Time Words é fácil</td>
+            <td>Past + Time Words is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Past + Time Words</td>
+            <td>Past + Time Words tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Past + Time Words</td>
+            <td>Be careful with Past + Time Words</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Past + Time Words funciona</td>
+            <td>Past + Time Words works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Past + Time Words corretamente</td>
+            <td>Use Past + Time Words correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Past + Time Words</td>
+            <td>Past + Time Words example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Past + Time Words prático</td>
+            <td>Practical Past + Time Words</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-past-at-work">
+      <div class="lesson-header">
+        <h2>💼⏪ Aula 8: Past at Work</h2>
+        <p class="lesson-desc">Passado no trabalho</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">💼⏪</div>
+          <h1>PAST AT WORK</h1>
+          <p class="subtitle">Situações no trabalho</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💼 SITUAÇÃO</div>
+          <div class="slide-body">Seu chefe pergunta o que você já fez:<br>"Você mandou o email?"<br><br>Como relatar <strong>TAREFAS COMPLETAS</strong>?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Verbos comuns no <strong>TRABALHO</strong> no passado:</div>
+          <div class="keyword">WORK VERBS</div>
+          <div class="keyword-after">sent, finished, completed, called...</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ VERBOS ESSENCIAIS</div>
+          <div class="slide-body"><strong>SEND → SENT</strong> (enviar → enviei)<br><strong>FINISH → FINISHED</strong> (terminar → terminei)<br><strong>MEET → MET</strong> (encontrar → encontrei)<br><strong>LEAVE → LEFT</strong> (sair → saí)</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📧 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-cyan">sent</span> the email.</div>
+            <div class="q-tr">Mandei o email.</div>
+            <div class="a"><strong>A:</strong> (send → sent)</div>
+            <div class="a-tr">Irregular</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">✅ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-cyan">finished</span> the report.</div>
+            <div class="q-tr">Terminei o relatório.</div>
+            <div class="a"><strong>A:</strong> (finish + ed)</div>
+            <div class="a-tr">Regular</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">🤝 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-cyan">met</span> with the client.</div>
+            <div class="q-tr">Me encontrei com o cliente.</div>
+            <div class="a"><strong>A:</strong> (meet → met)</div>
+            <div class="a-tr">Irregular</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">💼 TAREFAS COMPLETAS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📞</td>
+                <td class="ex-en">I <span class="hl-cyan">called</span> the client.</td>
+                <td class="ex-pt">Liguei pro cliente.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📝</td>
+                <td class="ex-en">I <span class="hl-cyan">completed</span> the task.</td>
+                <td class="ex-pt">Completei a tarefa.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📊</td>
+                <td class="ex-en">I <span class="hl-cyan">submitted</span> the project.</td>
+                <td class="ex-pt">Submeti o projeto.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">👥</td>
+                <td class="ex-en">We <span class="hl-cyan">had</span> a meeting.</td>
+                <td class="ex-pt">Tivemos uma reunião.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">💼 HORÁRIO E CHEGADA</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">⏰</td>
+                <td class="ex-en">I <span class="hl-purple">arrived</span> late.</td>
+                <td class="ex-pt">Cheguei atrasado.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏃</td>
+                <td class="ex-en">I <span class="hl-purple">left</span> early.</td>
+                <td class="ex-pt">Saí mais cedo.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🌙</td>
+                <td class="ex-en">I <span class="hl-purple">worked</span> late.</td>
+                <td class="ex-pt">Trabalhei até tarde.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📅</td>
+                <td class="ex-en">I <span class="hl-purple">started</span> at 8.</td>
+                <td class="ex-pt">Comecei às 8.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 CONFIRMANDO TAREFAS</div>
+          <div class="slide-body">"Did you...?" → "Yes, I did."<br><br>Did you send the email?<br>→ Yes, I sent it yesterday.</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I sended the email.</div>
+              <div class="comp-note">SEND é irregular!</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I sent the email.</div>
+              <div class="comp-note">SEND → SENT</div>
+            </div>
+          </div>
+          <div class="comp-explanation">SEND é irregular: <strong>SENT</strong>!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu mandei o email":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I sended the email</div>
+            
+              <div class="quiz-opt correct">B) I sent the email</div>
+            
+              <div class="quiz-opt ">C) I send the email</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Me encontrei com o chefe":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I meeted my boss</div>
+            
+              <div class="quiz-opt correct">B) I met my boss</div>
+            
+              <div class="quiz-opt ">C) I meet my boss</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete (terminar no passado):</div>
+          <div class="fill-sentence">I _____ the report yesterday.</div>
+          <div class="fill-answer">Resposta: <strong>finished</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - TRABALHO</div>
+          <ul class="list-items">
+            <li>📧 <strong>SEND → SENT</strong> (enviar)</li><li>🤝 <strong>MEET → MET</strong> (encontrar)</li><li>🏃 <strong>LEAVE → LEFT</strong> (sair)</li><li>✅ <strong>FINISH → FINISHED</strong> (terminar)</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>✅</td>
+            <td>Eu terminei o relatório</td>
+            <td>I finished the report</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📧</td>
+            <td>Eu mandei o email</td>
+            <td>I sent the email</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📞</td>
+            <td>Ele ligou pro cliente</td>
+            <td>He called the client</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Eu completei a tarefa</td>
+            <td>I completed the task</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👥</td>
+            <td>Nós tivemos uma reunião</td>
+            <td>We had a meeting</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🤝</td>
+            <td>Eu encontrei meu chefe</td>
+            <td>I met my boss</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📊</td>
+            <td>Eu submeti o projeto</td>
+            <td>I submitted the project</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⏰</td>
+            <td>Eu cheguei atrasado</td>
+            <td>I arrived late</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏃</td>
+            <td>Eu saí mais cedo</td>
+            <td>I left early</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Eu trabalhei até tarde</td>
+            <td>I worked late</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Past at Work todos os dias</td>
+            <td>I use Past at Work every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Past at Work é importante</td>
+            <td>Past at Work is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Past at Work</td>
+            <td>I understand Past at Work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Past at Work no trabalho</td>
+            <td>Past at Work at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Past at Work em casa</td>
+            <td>Past at Work at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Past at Work?</td>
+            <td>What is Past at Work?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Past at Work</td>
+            <td>How to use Past at Work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Past at Work</td>
+            <td>Learn Past at Work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Past at Work é fácil</td>
+            <td>Past at Work is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Past at Work</td>
+            <td>Past at Work tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Past at Work</td>
+            <td>Be careful with Past at Work</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Past at Work funciona</td>
+            <td>Past at Work works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Past at Work corretamente</td>
+            <td>Use Past at Work correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Past at Work</td>
+            <td>Past at Work example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Past at Work prático</td>
+            <td>Practical Past at Work</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-past-emergencies">
+      <div class="lesson-header">
+        <h2>🚨⏪ Aula 9: Past in Emergencies</h2>
+        <p class="lesson-desc">Passado em emergências</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🚨⏪</div>
+          <h1>PAST IN EMERGENCIES</h1>
+          <p class="subtitle">Explicar o que aconteceu</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">🚨 SITUAÇÃO</div>
+          <div class="slide-body">Você precisa explicar para a polícia ou médico:<br>"O que <strong>ACONTECEU</strong>?"<br><br>Como explicar uma <strong>EMERGÊNCIA</strong>?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Em emergências, você precisa explicar <strong>O QUE ACONTECEU</strong>:</div>
+          <div class="keyword">WHAT HAPPENED?</div>
+          <div class="keyword-after">O que aconteceu?</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ VERBOS DE EMERGÊNCIA</div>
+          <div class="slide-body"><strong>FALL → FELL</strong> (cair → caí)<br><strong>LOSE → LOST</strong> (perder → perdi)<br><strong>STEAL → STOLE</strong> (roubar → roubaram)<br><strong>BREAK → BROKE</strong> (quebrar → quebrou)</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🚗 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-red">had</span> an accident.</div>
+            <div class="q-tr">Eu tive um acidente.</div>
+            <div class="a"><strong>A:</strong> (have → had)</div>
+            <div class="a-tr">Emergência</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🤕 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-red">fell</span> down.</div>
+            <div class="q-tr">Eu caí.</div>
+            <div class="a"><strong>A:</strong> (fall → fell)</div>
+            <div class="a-tr">Emergência</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">👛 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> I <span class="hl-red">lost</span> my wallet.</div>
+            <div class="q-tr">Eu perdi minha carteira.</div>
+            <div class="a"><strong>A:</strong> (lose → lost)</div>
+            <div class="a-tr">Emergência</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">🚨 ACIDENTES E QUEDAS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🤕</td>
+                <td class="ex-en">I <span class="hl-red">got</span> hurt.</td>
+                <td class="ex-pt">Eu me machuquei.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏥</td>
+                <td class="ex-en">I <span class="hl-red">went</span> to the hospital.</td>
+                <td class="ex-pt">Eu fui pro hospital.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🦵</td>
+                <td class="ex-en">I <span class="hl-red">broke</span> my leg.</td>
+                <td class="ex-pt">Eu quebrei minha perna.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">✂️</td>
+                <td class="ex-en">I <span class="hl-red">cut</span> my hand.</td>
+                <td class="ex-pt">Eu cortei minha mão.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🚨 ROUBO E PERDA</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📱</td>
+                <td class="ex-en">Someone <span class="hl-purple">stole</span> my phone.</td>
+                <td class="ex-pt">Roubaram meu celular.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🔑</td>
+                <td class="ex-en">I <span class="hl-purple">lost</span> my keys.</td>
+                <td class="ex-pt">Eu perdi minhas chaves.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">💳</td>
+                <td class="ex-en">My card was <span class="hl-purple">stolen</span>.</td>
+                <td class="ex-pt">Meu cartão foi roubado.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🚗</td>
+                <td class="ex-en">Someone <span class="hl-purple">broke</span> into my car.</td>
+                <td class="ex-pt">Arrombaram meu carro.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">📞 LIGANDO PARA EMERGÊNCIA</div>
+          <div class="slide-body"><strong>I need help!</strong> = Eu preciso de ajuda!<br><strong>I called 911.</strong> = Liguei pro 911.<br><strong>Please send help!</strong> = Manda socorro!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">I losed my wallet.</div>
+              <div class="comp-note">LOSE é irregular!</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">I lost my wallet.</div>
+              <div class="comp-note">LOSE → LOST</div>
+            </div>
+          </div>
+          <div class="comp-explanation">LOSE é irregular: <strong>LOST</strong>!</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu perdi minha carteira":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I losed my wallet</div>
+            
+              <div class="quiz-opt correct">B) I lost my wallet</div>
+            
+              <div class="quiz-opt ">C) I lose my wallet</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Eu caí":</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) I falled</div>
+            
+              <div class="quiz-opt correct">B) I fell</div>
+            
+              <div class="quiz-opt ">C) I felled</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Someone _____ my phone. (roubar)</div>
+          <div class="fill-answer">Resposta: <strong>stole</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - EMERGÊNCIAS</div>
+          <ul class="list-items">
+            <li>🤕 <strong>FALL → FELL</strong> (cair)</li><li>👛 <strong>LOSE → LOST</strong> (perder)</li><li>📱 <strong>STEAL → STOLE</strong> (roubar)</li><li>💔 <strong>BREAK → BROKE</strong> (quebrar)</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>🚗</td>
+            <td>Eu tive um acidente</td>
+            <td>I had an accident</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🤕</td>
+            <td>Eu caí</td>
+            <td>I fell</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📱</td>
+            <td>Roubaram meu celular</td>
+            <td>Someone stole my phone</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>👛</td>
+            <td>Eu perdi minha carteira</td>
+            <td>I lost my wallet</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔑</td>
+            <td>Eu perdi minhas chaves</td>
+            <td>I lost my keys</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🤒</td>
+            <td>Eu me machuquei</td>
+            <td>I got hurt</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏥</td>
+            <td>Eu fui pro hospital</td>
+            <td>I went to the hospital</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚨</td>
+            <td>Eu liguei pro 911</td>
+            <td>I called 911</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💔</td>
+            <td>Algo quebrou</td>
+            <td>Something broke</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que aconteceu?</td>
+            <td>What happened?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Past in Emergencies todos os dias</td>
+            <td>I use Past in Emergencies every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Past in Emergencies é importante</td>
+            <td>Past in Emergencies is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Past in Emergencies</td>
+            <td>I understand Past in Emergencies</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Past in Emergencies no trabalho</td>
+            <td>Past in Emergencies at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Past in Emergencies em casa</td>
+            <td>Past in Emergencies at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Past in Emergencies?</td>
+            <td>What is Past in Emergencies?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Past in Emergencies</td>
+            <td>How to use Past in Emergencies</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Past in Emergencies</td>
+            <td>Learn Past in Emergencies</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Past in Emergencies é fácil</td>
+            <td>Past in Emergencies is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Past in Emergencies</td>
+            <td>Past in Emergencies tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Past in Emergencies</td>
+            <td>Be careful with Past in Emergencies</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Past in Emergencies funciona</td>
+            <td>Past in Emergencies works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Past in Emergencies corretamente</td>
+            <td>Use Past in Emergencies correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Past in Emergencies</td>
+            <td>Past in Emergencies example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Past in Emergencies prático</td>
+            <td>Practical Past in Emergencies</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-past-story-basic">
+      <div class="lesson-header">
+        <h2>📖⏪ Aula 10: Past Story (Basic)</h2>
+        <p class="lesson-desc">Contar algo simples</p>
+        <p class="lesson-meta">16 slides | 25 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">📖⏪</div>
+          <h1>TELLING A STORY</h1>
+          <p class="subtitle">Contar algo que aconteceu</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">📖 SITUAÇÃO</div>
+          <div class="slide-body">Alguém pergunta: "O que você fez ontem?"<br><br>Como <strong>CONTAR</strong> uma sequência de eventos?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Use <strong>PALAVRAS DE SEQUÊNCIA</strong> para conectar eventos:</div>
+          <div class="keyword">FIRST, THEN, FINALLY</div>
+          <div class="keyword-after">Primeiro... depois... finalmente...</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">⭐ CONECTORES DE SEQUÊNCIA</div>
+          <div class="slide-body"><strong>FIRST</strong> = Primeiro<br><strong>THEN</strong> = Então/Depois<br><strong>AFTER THAT</strong> = Depois disso<br><strong>FINALLY</strong> = Finalmente</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">🌅 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">Yesterday</span> I woke up early.</div>
+            <div class="q-tr">Ontem eu acordei cedo.</div>
+            <div class="a"><strong>A:</strong> (início)</div>
+            <div class="a-tr">Começa com WHEN</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">1️⃣ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">First</span>, I made breakfast.</div>
+            <div class="q-tr">Primeiro, fiz café da manhã.</div>
+            <div class="a"><strong>A:</strong> (primeiro)</div>
+            <div class="a-tr">FIRST</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">➡️ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> <span class="hl-cyan">Then</span> I went to work.</div>
+            <div class="q-tr">Então fui trabalhar.</div>
+            <div class="a"><strong>A:</strong> (depois)</div>
+            <div class="a-tr">THEN</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📖 UMA HISTÓRIA SIMPLES</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🌅</td>
+                <td class="ex-en">Yesterday I <span class="hl-cyan">woke up</span> at 7.</td>
+                <td class="ex-pt">Ontem acordei às 7.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">1️⃣</td>
+                <td class="ex-en"><span class="hl-cyan">First</span>, I took a shower.</td>
+                <td class="ex-pt">Primeiro, tomei banho.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">➡️</td>
+                <td class="ex-en"><span class="hl-cyan">Then</span> I had breakfast.</td>
+                <td class="ex-pt">Depois tomei café.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🏁</td>
+                <td class="ex-en"><span class="hl-cyan">Finally</span>, I went to work.</td>
+                <td class="ex-pt">Finalmente, fui trabalhar.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🌙 CONTANDO A NOITE</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">🏠</td>
+                <td class="ex-en">Last night I <span class="hl-purple">came</span> home late.</td>
+                <td class="ex-pt">Ontem à noite cheguei tarde.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🍽️</td>
+                <td class="ex-en">I <span class="hl-purple">had</span> dinner.</td>
+                <td class="ex-pt">Jantei.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📺</td>
+                <td class="ex-en"><span class="hl-purple">After that</span>, I watched TV.</td>
+                <td class="ex-pt">Depois disso, assisti TV.</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">🛌</td>
+                <td class="ex-en"><span class="hl-purple">Finally</span>, I went to bed.</td>
+                <td class="ex-pt">Finalmente, fui dormir.</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 VERBOS IRREGULARES COMUNS</div>
+          <div class="slide-body"><strong>wake up → woke up</strong> (acordar)<br><strong>make → made</strong> (fazer)<br><strong>have → had</strong> (ter/tomar)<br><strong>go → went</strong> (ir)<br><strong>come → came</strong> (vir)</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ THEN vs THAN</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">✅ THEN (depois)</div>
+              <div class="comp-text">First I ate, <span class="hl-green">then</span> I left.</div>
+              <div class="comp-note">Sequência</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">❌ THAN (do que)</div>
+              <div class="comp-text">Bigger <span class="hl-red">than</span> me.</div>
+              <div class="comp-note">Comparação</div>
+            </div>
+          </div>
+          <div class="comp-explanation">THEN = sequência | THAN = comparação</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Para sequência, use:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Then</div>
+            
+              <div class="quiz-opt ">B) Than</div>
+            
+              <div class="quiz-opt ">C) That</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 "Finalmente" em inglês:</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Final</div>
+            
+              <div class="quiz-opt correct">B) Finally</div>
+            
+              <div class="quiz-opt ">C) Finish</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">First I woke up, _____ I took a shower.</div>
+          <div class="fill-answer">Resposta: <strong>then</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - CONTAR HISTÓRIAS</div>
+          <ul class="list-items">
+            <li>1️⃣ <strong>FIRST</strong> = Primeiro</li><li>➡️ <strong>THEN</strong> = Então/Depois</li><li>📍 <strong>AFTER THAT</strong> = Depois disso</li><li>🏁 <strong>FINALLY</strong> = Finalmente</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (25 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>1️⃣</td>
+            <td>Primeiro</td>
+            <td>First</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>➡️</td>
+            <td>Então / Depois</td>
+            <td>Then</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📍</td>
+            <td>Depois disso</td>
+            <td>After that</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏁</td>
+            <td>Finalmente</td>
+            <td>Finally</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🌅</td>
+            <td>Eu acordei</td>
+            <td>I woke up</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍳</td>
+            <td>Eu fiz café da manhã</td>
+            <td>I made breakfast</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Eu fui trabalhar</td>
+            <td>I went to work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Eu voltei pra casa</td>
+            <td>I came home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🍽️</td>
+            <td>Eu jantei</td>
+            <td>I had dinner</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🛌</td>
+            <td>Eu fui dormir</td>
+            <td>I went to sleep</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💬</td>
+            <td>Eu uso Past Story (Basic) todos os dias</td>
+            <td>I use Past Story (Basic) every day</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Past Story (Basic) é importante</td>
+            <td>Past Story (Basic) is important</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✅</td>
+            <td>Eu entendo Past Story (Basic)</td>
+            <td>I understand Past Story (Basic)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💼</td>
+            <td>Past Story (Basic) no trabalho</td>
+            <td>Past Story (Basic) at work</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🏠</td>
+            <td>Past Story (Basic) em casa</td>
+            <td>Past Story (Basic) at home</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>❓</td>
+            <td>O que é Past Story (Basic)?</td>
+            <td>What is Past Story (Basic)?</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Como usar Past Story (Basic)</td>
+            <td>How to use Past Story (Basic)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Aprender Past Story (Basic)</td>
+            <td>Learn Past Story (Basic)</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🚀</td>
+            <td>Past Story (Basic) é fácil</td>
+            <td>Past Story (Basic) is easy</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Dica de Past Story (Basic)</td>
+            <td>Past Story (Basic) tip</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⚠️</td>
+            <td>Cuidado com Past Story (Basic)</td>
+            <td>Be careful with Past Story (Basic)</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>👍</td>
+            <td>Past Story (Basic) funciona</td>
+            <td>Past Story (Basic) works</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🔧</td>
+            <td>Usar Past Story (Basic) corretamente</td>
+            <td>Use Past Story (Basic) correctly</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Exemplo de Past Story (Basic)</td>
+            <td>Past Story (Basic) example</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Past Story (Basic) prático</td>
+            <td>Practical Past Story (Basic)</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+
+</body>
+</html>

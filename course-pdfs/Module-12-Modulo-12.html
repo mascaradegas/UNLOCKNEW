@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>UNLOCK 2026 — Módulo 12: Modulo 12</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a2e;
+    background: #fff;
+  }
+  .module-cover {
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 3px solid #0d47a1;
+    margin-bottom: 30px;
+    page-break-after: always;
+  }
+  .module-cover h1 {
+    font-size: 28pt;
+    color: #0d47a1;
+    margin-bottom: 8px;
+  }
+  .module-cover .module-sub {
+    font-size: 14pt;
+    color: #555;
+  }
+  .module-cover .module-stats {
+    margin-top: 30px;
+    font-size: 12pt;
+    color: #777;
+  }
+  .toc { margin-bottom: 30px; page-break-after: always; }
+  .toc h2 { font-size: 18pt; color: #0d47a1; margin-bottom: 15px; border-bottom: 2px solid #0d47a1; padding-bottom: 5px; }
+  .toc-item { padding: 6px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; }
+  .toc-title { font-weight: 600; }
+  .toc-meta { color: #888; font-size: 10pt; }
+
+  .lesson { margin-bottom: 20px; }
+  .lesson-header {
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  .lesson-header h2 { font-size: 16pt; margin-bottom: 4px; }
+  .lesson-desc { font-size: 11pt; opacity: 0.9; }
+  .lesson-meta { font-size: 9pt; opacity: 0.7; margin-top: 4px; }
+
+  .slide {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    background: #fafafa;
+  }
+  .slide-num {
+    font-size: 8pt;
+    color: #aaa;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+  .slide-icon {
+    font-weight: 700;
+    font-size: 12pt;
+    color: #0d47a1;
+    margin-bottom: 6px;
+  }
+  .slide-body { font-size: 11pt; }
+
+  /* Title slide */
+  .slide-title {
+    text-align: center;
+    background: #e3f2fd;
+    border-color: #90caf9;
+    padding: 20px;
+  }
+  .slide-title .big-emoji { font-size: 30pt; }
+  .slide-title h1 { font-size: 22pt; color: #0d47a1; margin: 5px 0; }
+  .slide-title .subtitle { color: #555; font-size: 12pt; }
+
+  /* Situation */
+  .slide-situation { background: #f3e5f5; border-color: #ce93d8; }
+
+  /* Rule */
+  .slide-rule { background: #e0f7fa; border-color: #80deea; }
+  .keyword {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #00838f;
+    text-align: center;
+    margin: 8px 0 4px;
+  }
+  .keyword-after { text-align: center; font-size: 10pt; color: #666; font-style: italic; }
+
+  /* Tip */
+  .slide-tip { background: #fff3e0; border-color: #ffb74d; }
+
+  /* Example */
+  .slide-example { background: #e8f5e9; border-color: #a5d6a7; }
+  .qa { padding: 5px 0; }
+  .q { font-size: 12pt; font-weight: 600; }
+  .q-tr { font-size: 10pt; color: #666; margin-bottom: 4px; }
+  .a { font-size: 12pt; }
+  .a-tr { font-size: 10pt; color: #666; }
+
+  /* Examples table */
+  .examples-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .examples-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+  .ex-emoji { width: 30px; text-align: center; }
+  .ex-en { font-weight: 600; }
+  .ex-pt { color: #666; }
+
+  /* Comparison */
+  .slide-comparison { background: #fce4ec; border-color: #ef9a9a; }
+  .comp-grid { display: flex; gap: 10px; margin: 8px 0; align-items: stretch; }
+  .comp-left, .comp-right {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #ddd;
+  }
+  .comp-left { border-left: 4px solid #e53935; }
+  .comp-right { border-left: 4px solid #43a047; }
+  .comp-vs { display: flex; align-items: center; font-weight: 900; color: #999; font-size: 10pt; }
+  .comp-label { font-weight: 700; font-size: 10pt; margin-bottom: 4px; }
+  .comp-text { font-size: 11pt; }
+  .comp-note { font-size: 9pt; color: #777; margin-top: 4px; }
+  .comp-explanation { font-size: 10pt; color: #444; background: #fff; padding: 8px; border-radius: 4px; margin-top: 6px; border: 1px dashed #ccc; }
+
+  /* Quiz */
+  .slide-quiz { background: #e8eaf6; border-color: #9fa8da; }
+  .quiz-question { font-size: 12pt; font-weight: 600; margin-bottom: 8px; }
+  .quiz-opt { padding: 4px 10px; margin: 3px 0; border-radius: 4px; font-size: 11pt; }
+  .quiz-opt.correct { background: #c8e6c9; font-weight: 700; border-left: 4px solid #43a047; }
+
+  /* Fill blank */
+  .slide-fill { background: #fff9c4; border-color: #fff176; }
+  .fill-prompt { font-weight: 600; margin-bottom: 4px; }
+  .fill-sentence { font-size: 14pt; font-weight: 700; margin: 6px 0; }
+  .fill-answer { font-size: 11pt; color: #2e7d32; }
+
+  /* List */
+  .slide-list { background: #fffde7; border-color: #ffd54f; }
+  .list-items { list-style: none; padding: 0; }
+  .list-items li { padding: 3px 0; font-size: 11pt; }
+
+  /* End */
+  .slide-end { text-align: center; background: #e8f5e9; border-color: #66bb6a; padding: 15px; }
+  .end-text { font-size: 16pt; font-weight: 700; color: #2e7d32; }
+
+  /* Vocabulary */
+  .vocab-section {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    break-inside: avoid;
+  }
+  .vocab-section h3 { font-size: 13pt; color: #0d47a1; margin-bottom: 8px; }
+  .vocab-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .vocab-table th {
+    background: #0d47a1;
+    color: #fff;
+    padding: 5px 8px;
+    text-align: left;
+    font-size: 9pt;
+  }
+  .vocab-table td { padding: 4px 8px; border-bottom: 1px solid #e0e0e0; }
+  .vocab-table tr:nth-child(even) { background: #fafafa; }
+
+  .page-break { page-break-after: always; }
+
+  /* Notes section for editing */
+  .notes-section {
+    margin-top: 20px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 100px;
+  }
+  .notes-section h4 { color: #999; font-size: 10pt; margin-bottom: 10px; }
+  .notes-lines {
+    background: repeating-linear-gradient(
+      transparent, transparent 24px, #e0e0e0 24px, #e0e0e0 25px
+    );
+    min-height: 75px;
+  }
+</style>
+</head>
+<body>
+
+<div class="module-cover">
+  <h1>UNLOCK 2026</h1>
+  <div class="module-sub">Módulo 12: Modulo 12</div>
+  <div class="module-stats">6 aulas | 96 slides | 162 palavras</div>
+</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  
+    <div class="toc-item">
+      <span class="toc-title">✨🎯 32. PHRASAL GET — Phrasal com GET</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">📦🎯 33. PHRASAL PUT — Phrasal com PUT</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🏃🎯 34. PHRASAL RUN — Phrasal com RUN</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👀🎯 35. PHRASAL LOOK — Phrasal com LOOK</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🎁🎯 36. PHRASAL GIVE — Phrasal com GIVE</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">💥🎯 37. PHRASAL BREAK — Phrasal com BREAK</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+</div>
+
+
+    <div class="lesson" id="lesson-phrasal-get">
+      <div class="lesson-header">
+        <h2>✨🎯 Aula 32: PHRASAL GET</h2>
+        <p class="lesson-desc">Phrasal com GET</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">✨🎯</div>
+          <h1>PHRASAL GET</h1>
+          <p class="subtitle">Phrasal com GET</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Phrasal com GET<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PHRASAL GET:</div>
+          <div class="keyword">PHRASAL GET</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PHRASAL GET</span></div>
+            <div class="q-tr">Phrasal com GET</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PHRASAL GET</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PHRASAL GET</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PHRASAL GET</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PHRASAL GET</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PHRASAL GET<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PHRASAL GET</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PHRASAL GET</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PHRASAL GET</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PHRASAL GET</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PHRASAL GET</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PHRASAL GET: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PHRASAL GET</div>
+          <ul class="list-items">
+            <li>✅ <strong>PHRASAL GET</strong> é importante</li><li>🎯 Use para Phrasal com GET</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-phrasal-put">
+      <div class="lesson-header">
+        <h2>📦🎯 Aula 33: PHRASAL PUT</h2>
+        <p class="lesson-desc">Phrasal com PUT</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">📦🎯</div>
+          <h1>PHRASAL PUT</h1>
+          <p class="subtitle">Phrasal com PUT</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Phrasal com PUT<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PHRASAL PUT:</div>
+          <div class="keyword">PHRASAL PUT</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PHRASAL PUT</span></div>
+            <div class="q-tr">Phrasal com PUT</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PHRASAL PUT</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PHRASAL PUT</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PHRASAL PUT</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PHRASAL PUT</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PHRASAL PUT<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PHRASAL PUT</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PHRASAL PUT</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PHRASAL PUT</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PHRASAL PUT</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PHRASAL PUT</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PHRASAL PUT: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PHRASAL PUT</div>
+          <ul class="list-items">
+            <li>✅ <strong>PHRASAL PUT</strong> é importante</li><li>🎯 Use para Phrasal com PUT</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-phrasal-run">
+      <div class="lesson-header">
+        <h2>🏃🎯 Aula 34: PHRASAL RUN</h2>
+        <p class="lesson-desc">Phrasal com RUN</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🏃🎯</div>
+          <h1>PHRASAL RUN</h1>
+          <p class="subtitle">Phrasal com RUN</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Phrasal com RUN<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PHRASAL RUN:</div>
+          <div class="keyword">PHRASAL RUN</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PHRASAL RUN</span></div>
+            <div class="q-tr">Phrasal com RUN</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PHRASAL RUN</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PHRASAL RUN</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PHRASAL RUN</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PHRASAL RUN</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PHRASAL RUN<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PHRASAL RUN</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PHRASAL RUN</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PHRASAL RUN</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PHRASAL RUN</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PHRASAL RUN</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PHRASAL RUN: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PHRASAL RUN</div>
+          <ul class="list-items">
+            <li>✅ <strong>PHRASAL RUN</strong> é importante</li><li>🎯 Use para Phrasal com RUN</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-phrasal-look">
+      <div class="lesson-header">
+        <h2>👀🎯 Aula 35: PHRASAL LOOK</h2>
+        <p class="lesson-desc">Phrasal com LOOK</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👀🎯</div>
+          <h1>PHRASAL LOOK</h1>
+          <p class="subtitle">Phrasal com LOOK</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Phrasal com LOOK<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PHRASAL LOOK:</div>
+          <div class="keyword">PHRASAL LOOK</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PHRASAL LOOK</span></div>
+            <div class="q-tr">Phrasal com LOOK</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PHRASAL LOOK</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PHRASAL LOOK</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PHRASAL LOOK</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PHRASAL LOOK</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PHRASAL LOOK<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PHRASAL LOOK</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PHRASAL LOOK</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PHRASAL LOOK</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PHRASAL LOOK</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PHRASAL LOOK</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PHRASAL LOOK: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PHRASAL LOOK</div>
+          <ul class="list-items">
+            <li>✅ <strong>PHRASAL LOOK</strong> é importante</li><li>🎯 Use para Phrasal com LOOK</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-phrasal-give">
+      <div class="lesson-header">
+        <h2>🎁🎯 Aula 36: PHRASAL GIVE</h2>
+        <p class="lesson-desc">Phrasal com GIVE</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🎁🎯</div>
+          <h1>PHRASAL GIVE</h1>
+          <p class="subtitle">Phrasal com GIVE</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Phrasal com GIVE<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PHRASAL GIVE:</div>
+          <div class="keyword">PHRASAL GIVE</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PHRASAL GIVE</span></div>
+            <div class="q-tr">Phrasal com GIVE</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PHRASAL GIVE</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PHRASAL GIVE</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PHRASAL GIVE</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PHRASAL GIVE</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PHRASAL GIVE<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PHRASAL GIVE</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PHRASAL GIVE</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PHRASAL GIVE</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PHRASAL GIVE</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PHRASAL GIVE</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PHRASAL GIVE: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PHRASAL GIVE</div>
+          <ul class="list-items">
+            <li>✅ <strong>PHRASAL GIVE</strong> é importante</li><li>🎯 Use para Phrasal com GIVE</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-phrasal-break">
+      <div class="lesson-header">
+        <h2>💥🎯 Aula 37: PHRASAL BREAK</h2>
+        <p class="lesson-desc">Phrasal com BREAK</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">💥🎯</div>
+          <h1>PHRASAL BREAK</h1>
+          <p class="subtitle">Phrasal com BREAK</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Phrasal com BREAK<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PHRASAL BREAK:</div>
+          <div class="keyword">PHRASAL BREAK</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PHRASAL BREAK</span></div>
+            <div class="q-tr">Phrasal com BREAK</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PHRASAL BREAK</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PHRASAL BREAK</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PHRASAL BREAK</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PHRASAL BREAK</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PHRASAL BREAK<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PHRASAL BREAK</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PHRASAL BREAK</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PHRASAL BREAK</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PHRASAL BREAK</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PHRASAL BREAK</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PHRASAL BREAK: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PHRASAL BREAK</div>
+          <ul class="list-items">
+            <li>✅ <strong>PHRASAL BREAK</strong> é importante</li><li>🎯 Use para Phrasal com BREAK</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+
+</body>
+</html>

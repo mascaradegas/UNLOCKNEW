@@ -1,0 +1,4186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>UNLOCK 2026 — Módulo 13: Modulo 13</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a2e;
+    background: #fff;
+  }
+  .module-cover {
+    text-align: center;
+    padding: 60px 20px;
+    border-bottom: 3px solid #0d47a1;
+    margin-bottom: 30px;
+    page-break-after: always;
+  }
+  .module-cover h1 {
+    font-size: 28pt;
+    color: #0d47a1;
+    margin-bottom: 8px;
+  }
+  .module-cover .module-sub {
+    font-size: 14pt;
+    color: #555;
+  }
+  .module-cover .module-stats {
+    margin-top: 30px;
+    font-size: 12pt;
+    color: #777;
+  }
+  .toc { margin-bottom: 30px; page-break-after: always; }
+  .toc h2 { font-size: 18pt; color: #0d47a1; margin-bottom: 15px; border-bottom: 2px solid #0d47a1; padding-bottom: 5px; }
+  .toc-item { padding: 6px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; }
+  .toc-title { font-weight: 600; }
+  .toc-meta { color: #888; font-size: 10pt; }
+
+  .lesson { margin-bottom: 20px; }
+  .lesson-header {
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  .lesson-header h2 { font-size: 16pt; margin-bottom: 4px; }
+  .lesson-desc { font-size: 11pt; opacity: 0.9; }
+  .lesson-meta { font-size: 9pt; opacity: 0.7; margin-top: 4px; }
+
+  .slide {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    background: #fafafa;
+  }
+  .slide-num {
+    font-size: 8pt;
+    color: #aaa;
+    text-align: right;
+    margin-bottom: 4px;
+  }
+  .slide-icon {
+    font-weight: 700;
+    font-size: 12pt;
+    color: #0d47a1;
+    margin-bottom: 6px;
+  }
+  .slide-body { font-size: 11pt; }
+
+  /* Title slide */
+  .slide-title {
+    text-align: center;
+    background: #e3f2fd;
+    border-color: #90caf9;
+    padding: 20px;
+  }
+  .slide-title .big-emoji { font-size: 30pt; }
+  .slide-title h1 { font-size: 22pt; color: #0d47a1; margin: 5px 0; }
+  .slide-title .subtitle { color: #555; font-size: 12pt; }
+
+  /* Situation */
+  .slide-situation { background: #f3e5f5; border-color: #ce93d8; }
+
+  /* Rule */
+  .slide-rule { background: #e0f7fa; border-color: #80deea; }
+  .keyword {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #00838f;
+    text-align: center;
+    margin: 8px 0 4px;
+  }
+  .keyword-after { text-align: center; font-size: 10pt; color: #666; font-style: italic; }
+
+  /* Tip */
+  .slide-tip { background: #fff3e0; border-color: #ffb74d; }
+
+  /* Example */
+  .slide-example { background: #e8f5e9; border-color: #a5d6a7; }
+  .qa { padding: 5px 0; }
+  .q { font-size: 12pt; font-weight: 600; }
+  .q-tr { font-size: 10pt; color: #666; margin-bottom: 4px; }
+  .a { font-size: 12pt; }
+  .a-tr { font-size: 10pt; color: #666; }
+
+  /* Examples table */
+  .examples-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .examples-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+  .ex-emoji { width: 30px; text-align: center; }
+  .ex-en { font-weight: 600; }
+  .ex-pt { color: #666; }
+
+  /* Comparison */
+  .slide-comparison { background: #fce4ec; border-color: #ef9a9a; }
+  .comp-grid { display: flex; gap: 10px; margin: 8px 0; align-items: stretch; }
+  .comp-left, .comp-right {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #ddd;
+  }
+  .comp-left { border-left: 4px solid #e53935; }
+  .comp-right { border-left: 4px solid #43a047; }
+  .comp-vs { display: flex; align-items: center; font-weight: 900; color: #999; font-size: 10pt; }
+  .comp-label { font-weight: 700; font-size: 10pt; margin-bottom: 4px; }
+  .comp-text { font-size: 11pt; }
+  .comp-note { font-size: 9pt; color: #777; margin-top: 4px; }
+  .comp-explanation { font-size: 10pt; color: #444; background: #fff; padding: 8px; border-radius: 4px; margin-top: 6px; border: 1px dashed #ccc; }
+
+  /* Quiz */
+  .slide-quiz { background: #e8eaf6; border-color: #9fa8da; }
+  .quiz-question { font-size: 12pt; font-weight: 600; margin-bottom: 8px; }
+  .quiz-opt { padding: 4px 10px; margin: 3px 0; border-radius: 4px; font-size: 11pt; }
+  .quiz-opt.correct { background: #c8e6c9; font-weight: 700; border-left: 4px solid #43a047; }
+
+  /* Fill blank */
+  .slide-fill { background: #fff9c4; border-color: #fff176; }
+  .fill-prompt { font-weight: 600; margin-bottom: 4px; }
+  .fill-sentence { font-size: 14pt; font-weight: 700; margin: 6px 0; }
+  .fill-answer { font-size: 11pt; color: #2e7d32; }
+
+  /* List */
+  .slide-list { background: #fffde7; border-color: #ffd54f; }
+  .list-items { list-style: none; padding: 0; }
+  .list-items li { padding: 3px 0; font-size: 11pt; }
+
+  /* End */
+  .slide-end { text-align: center; background: #e8f5e9; border-color: #66bb6a; padding: 15px; }
+  .end-text { font-size: 16pt; font-weight: 700; color: #2e7d32; }
+
+  /* Vocabulary */
+  .vocab-section {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    break-inside: avoid;
+  }
+  .vocab-section h3 { font-size: 13pt; color: #0d47a1; margin-bottom: 8px; }
+  .vocab-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .vocab-table th {
+    background: #0d47a1;
+    color: #fff;
+    padding: 5px 8px;
+    text-align: left;
+    font-size: 9pt;
+  }
+  .vocab-table td { padding: 4px 8px; border-bottom: 1px solid #e0e0e0; }
+  .vocab-table tr:nth-child(even) { background: #fafafa; }
+
+  .page-break { page-break-after: always; }
+
+  /* Notes section for editing */
+  .notes-section {
+    margin-top: 20px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 100px;
+  }
+  .notes-section h4 { color: #999; font-size: 10pt; margin-bottom: 10px; }
+  .notes-lines {
+    background: repeating-linear-gradient(
+      transparent, transparent 24px, #e0e0e0 24px, #e0e0e0 25px
+    );
+    min-height: 75px;
+  }
+</style>
+</head>
+<body>
+
+<div class="module-cover">
+  <h1>UNLOCK 2026</h1>
+  <div class="module-sub">Módulo 13: Modulo 13</div>
+  <div class="module-stats">11 aulas | 176 slides | 297 palavras</div>
+</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  
+    <div class="toc-item">
+      <span class="toc-title">🎨🌈 38. COLORS — Cores</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🦁🐘 39. ANIMALS — Animais</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👨‍👩‍👧‍👦💕 40. FAMILY EXTENDED — Família expandida</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">⚽🏀 41. SPORTS — Esportes</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🎨🎮 42. HOBBIES — Hobbies</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">⛅🌧️ 43. WEATHER — Clima</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">😊😢 44. EMOTIONS — Emoções</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👁️💇 45. APPEARANCE — Aparência</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🧠✨ 46. PERSONALITY — Personalidade</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">🌍🏳️ 47. COUNTRIES NATIONALITIES — Países e nacionalidades</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+    <div class="toc-item">
+      <span class="toc-title">👨‍💼👨‍⚕️ 48. PROFESSIONS — Profissões</span>
+      <span class="toc-meta">16 slides / 27 vocab</span>
+    </div>
+</div>
+
+
+    <div class="lesson" id="lesson-colors">
+      <div class="lesson-header">
+        <h2>🎨🌈 Aula 38: COLORS</h2>
+        <p class="lesson-desc">Cores</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🎨🌈</div>
+          <h1>COLORS</h1>
+          <p class="subtitle">Cores</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Cores<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para COLORS:</div>
+          <div class="keyword">COLORS</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">COLORS</span></div>
+            <div class="q-tr">Cores</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">COLORS</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">COLORS</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar COLORS</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar COLORS</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar COLORS<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar COLORS</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar COLORS</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com COLORS</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre COLORS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre COLORS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre COLORS: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - COLORS</div>
+          <ul class="list-items">
+            <li>✅ <strong>COLORS</strong> é importante</li><li>🎯 Use para Cores</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-animals">
+      <div class="lesson-header">
+        <h2>🦁🐘 Aula 39: ANIMALS</h2>
+        <p class="lesson-desc">Animais</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🦁🐘</div>
+          <h1>ANIMALS</h1>
+          <p class="subtitle">Animais</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Animais<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para ANIMALS:</div>
+          <div class="keyword">ANIMALS</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">ANIMALS</span></div>
+            <div class="q-tr">Animais</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">ANIMALS</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">ANIMALS</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar ANIMALS</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar ANIMALS</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar ANIMALS<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar ANIMALS</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar ANIMALS</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com ANIMALS</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre ANIMALS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre ANIMALS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre ANIMALS: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - ANIMALS</div>
+          <ul class="list-items">
+            <li>✅ <strong>ANIMALS</strong> é importante</li><li>🎯 Use para Animais</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-family-extended">
+      <div class="lesson-header">
+        <h2>👨‍👩‍👧‍👦💕 Aula 40: FAMILY EXTENDED</h2>
+        <p class="lesson-desc">Família expandida</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👨‍👩‍👧‍👦💕</div>
+          <h1>FAMILY EXTENDED</h1>
+          <p class="subtitle">Família expandida</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Família expandida<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para FAMILY EXTENDED:</div>
+          <div class="keyword">FAMILY EXTENDED</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">FAMILY EXTENDED</span></div>
+            <div class="q-tr">Família expandida</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">FAMILY EXTENDED</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">FAMILY EXTENDED</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar FAMILY EXTENDED</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar FAMILY EXTENDED</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar FAMILY EXTENDED<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar FAMILY EXTENDED</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar FAMILY EXTENDED</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com FAMILY EXTENDED</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre FAMILY EXTENDED</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre FAMILY EXTENDED</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre FAMILY EXTENDED: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - FAMILY EXTENDED</div>
+          <ul class="list-items">
+            <li>✅ <strong>FAMILY EXTENDED</strong> é importante</li><li>🎯 Use para Família expandida</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-sports">
+      <div class="lesson-header">
+        <h2>⚽🏀 Aula 41: SPORTS</h2>
+        <p class="lesson-desc">Esportes</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">⚽🏀</div>
+          <h1>SPORTS</h1>
+          <p class="subtitle">Esportes</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Esportes<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para SPORTS:</div>
+          <div class="keyword">SPORTS</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">SPORTS</span></div>
+            <div class="q-tr">Esportes</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">SPORTS</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">SPORTS</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar SPORTS</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar SPORTS</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar SPORTS<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar SPORTS</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar SPORTS</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com SPORTS</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre SPORTS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre SPORTS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre SPORTS: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - SPORTS</div>
+          <ul class="list-items">
+            <li>✅ <strong>SPORTS</strong> é importante</li><li>🎯 Use para Esportes</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-hobbies">
+      <div class="lesson-header">
+        <h2>🎨🎮 Aula 42: HOBBIES</h2>
+        <p class="lesson-desc">Hobbies</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🎨🎮</div>
+          <h1>HOBBIES</h1>
+          <p class="subtitle">Hobbies</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Hobbies<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para HOBBIES:</div>
+          <div class="keyword">HOBBIES</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">HOBBIES</span></div>
+            <div class="q-tr">Hobbies</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">HOBBIES</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">HOBBIES</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar HOBBIES</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar HOBBIES</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar HOBBIES<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar HOBBIES</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar HOBBIES</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com HOBBIES</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre HOBBIES</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre HOBBIES</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre HOBBIES: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - HOBBIES</div>
+          <ul class="list-items">
+            <li>✅ <strong>HOBBIES</strong> é importante</li><li>🎯 Use para Hobbies</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-weather">
+      <div class="lesson-header">
+        <h2>⛅🌧️ Aula 43: WEATHER</h2>
+        <p class="lesson-desc">Clima</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">⛅🌧️</div>
+          <h1>WEATHER</h1>
+          <p class="subtitle">Clima</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Clima<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para WEATHER:</div>
+          <div class="keyword">WEATHER</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">WEATHER</span></div>
+            <div class="q-tr">Clima</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">WEATHER</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">WEATHER</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar WEATHER</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar WEATHER</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar WEATHER<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar WEATHER</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar WEATHER</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com WEATHER</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre WEATHER</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre WEATHER</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre WEATHER: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - WEATHER</div>
+          <ul class="list-items">
+            <li>✅ <strong>WEATHER</strong> é importante</li><li>🎯 Use para Clima</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-emotions">
+      <div class="lesson-header">
+        <h2>😊😢 Aula 44: EMOTIONS</h2>
+        <p class="lesson-desc">Emoções</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">😊😢</div>
+          <h1>EMOTIONS</h1>
+          <p class="subtitle">Emoções</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Emoções<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para EMOTIONS:</div>
+          <div class="keyword">EMOTIONS</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">EMOTIONS</span></div>
+            <div class="q-tr">Emoções</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">EMOTIONS</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">EMOTIONS</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar EMOTIONS</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar EMOTIONS</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar EMOTIONS<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar EMOTIONS</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar EMOTIONS</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com EMOTIONS</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre EMOTIONS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre EMOTIONS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre EMOTIONS: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - EMOTIONS</div>
+          <ul class="list-items">
+            <li>✅ <strong>EMOTIONS</strong> é importante</li><li>🎯 Use para Emoções</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-appearance">
+      <div class="lesson-header">
+        <h2>👁️💇 Aula 45: APPEARANCE</h2>
+        <p class="lesson-desc">Aparência</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👁️💇</div>
+          <h1>APPEARANCE</h1>
+          <p class="subtitle">Aparência</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Aparência<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para APPEARANCE:</div>
+          <div class="keyword">APPEARANCE</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">APPEARANCE</span></div>
+            <div class="q-tr">Aparência</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">APPEARANCE</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">APPEARANCE</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar APPEARANCE</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar APPEARANCE</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar APPEARANCE<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar APPEARANCE</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar APPEARANCE</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com APPEARANCE</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre APPEARANCE</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre APPEARANCE</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre APPEARANCE: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - APPEARANCE</div>
+          <ul class="list-items">
+            <li>✅ <strong>APPEARANCE</strong> é importante</li><li>🎯 Use para Aparência</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-personality">
+      <div class="lesson-header">
+        <h2>🧠✨ Aula 46: PERSONALITY</h2>
+        <p class="lesson-desc">Personalidade</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🧠✨</div>
+          <h1>PERSONALITY</h1>
+          <p class="subtitle">Personalidade</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Personalidade<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PERSONALITY:</div>
+          <div class="keyword">PERSONALITY</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PERSONALITY</span></div>
+            <div class="q-tr">Personalidade</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PERSONALITY</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PERSONALITY</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PERSONALITY</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PERSONALITY</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PERSONALITY<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PERSONALITY</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PERSONALITY</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PERSONALITY</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PERSONALITY</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PERSONALITY</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PERSONALITY: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PERSONALITY</div>
+          <ul class="list-items">
+            <li>✅ <strong>PERSONALITY</strong> é importante</li><li>🎯 Use para Personalidade</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-countries-nationalities">
+      <div class="lesson-header">
+        <h2>🌍🏳️ Aula 47: COUNTRIES NATIONALITIES</h2>
+        <p class="lesson-desc">Países e nacionalidades</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">🌍🏳️</div>
+          <h1>COUNTRIES NATIONALITIES</h1>
+          <p class="subtitle">Países e nacionalidades</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Países e nacionalidades<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para COUNTRIES NATIONALITIES:</div>
+          <div class="keyword">COUNTRIES NATIONALITIES</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">COUNTRIES NATIONALITIES</span></div>
+            <div class="q-tr">Países e nacionalidades</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">COUNTRIES NATIONALITIES</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">COUNTRIES NATIONALITIES</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar COUNTRIES NATIONALITIES</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar COUNTRIES NATIONALITIES</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar COUNTRIES NATIONALITIES<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar COUNTRIES NATIONALITIES</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar COUNTRIES NATIONALITIES</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com COUNTRIES NATIONALITIES</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre COUNTRIES NATIONALITIES</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre COUNTRIES NATIONALITIES</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre COUNTRIES NATIONALITIES: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - COUNTRIES NATIONALITIES</div>
+          <ul class="list-items">
+            <li>✅ <strong>COUNTRIES NATIONALITIES</strong> é importante</li><li>🎯 Use para Países e nacionalidades</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+<div class="page-break"></div>
+
+    <div class="lesson" id="lesson-professions">
+      <div class="lesson-header">
+        <h2>👨‍💼👨‍⚕️ Aula 48: PROFESSIONS</h2>
+        <p class="lesson-desc">Profissões</p>
+        <p class="lesson-meta">16 slides | 27 palavras</p>
+      </div>
+      
+        <div class="slide slide-title">
+          <div class="slide-num">Slide 1</div>
+          <div class="big-emoji">👨‍💼👨‍⚕️</div>
+          <h1>PROFESSIONS</h1>
+          <p class="subtitle">Profissões</p>
+        </div>
+
+        <div class="slide slide-situation">
+          <div class="slide-num">Slide 2</div>
+          <div class="slide-icon">💭 SITUAÇÃO</div>
+          <div class="slide-body">Situação: Profissões<br><br>Como você expressa isso em inglês?</div>
+        </div>
+
+        <div class="slide slide-rule">
+          <div class="slide-num">Slide 3</div>
+          <div class="slide-icon">📐 REGRA</div>
+          <div class="slide-body">Regra gramatical para PROFESSIONS:</div>
+          <div class="keyword">PROFESSIONS</div>
+          <div class="keyword-after">Padrão essencial</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 4</div>
+          <div class="slide-icon">🗣️ PRONÚNCIA</div>
+          <div class="slide-body">Dica de pronúncia para esta lição</div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 5</div>
+          <div class="slide-icon">📚 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 1 em <span class="hl-cyan">PROFESSIONS</span></div>
+            <div class="q-tr">Profissões</div>
+            <div class="a"><strong>A:</strong> Resposta</div>
+            <div class="a-tr">Tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 6</div>
+          <div class="slide-icon">🎯 EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 2 em <span class="hl-cyan">PROFESSIONS</span></div>
+            <div class="q-tr">Contexto prático</div>
+            <div class="a"><strong>A:</strong> Outra resposta</div>
+            <div class="a-tr">Outra tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-example">
+          <div class="slide-num">Slide 7</div>
+          <div class="slide-icon">✨ EXEMPLO</div>
+          <div class="qa">
+            <div class="q"><strong>Q:</strong> Exemplo 3 em <span class="hl-cyan">PROFESSIONS</span></div>
+            <div class="q-tr">Mais um contexto</div>
+            <div class="a"><strong>A:</strong> Mais uma resposta</div>
+            <div class="a-tr">Mais uma tradução</div>
+          </div>
+        </div>
+
+        <div class="slide slide-examples">
+          <div class="slide-num">Slide 8</div>
+          <div class="slide-icon">📚 MAIS EXEMPLOS</div>
+          <table class="examples-table">
+            
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 1</td>
+                <td class="ex-pt">Tradução 1</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 2</td>
+                <td class="ex-pt">Tradução 2</td>
+              </tr>
+              <tr>
+                <td class="ex-emoji">📌</td>
+                <td class="ex-en">Exemplo adicional 3</td>
+                <td class="ex-pt">Tradução 3</td>
+              </tr>
+          </table>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 9</div>
+          <div class="slide-icon">🔀 COMPARAÇÃO</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">1️⃣ OPÇÃO 1</div>
+              <div class="comp-text">Forma A de usar PROFESSIONS</div>
+              <div class="comp-note">Contexto 1</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">2️⃣ OPÇÃO 2</div>
+              <div class="comp-text">Forma B de usar PROFESSIONS</div>
+              <div class="comp-note">Contexto 2</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Diferença importante entre as formas</div>
+        </div>
+
+        <div class="slide slide-tip">
+          <div class="slide-num">Slide 10</div>
+          <div class="slide-icon">💡 DICA DE OURO</div>
+          <div class="slide-body">Dica essencial para dominar PROFESSIONS<br><br>Esta é a chave para usar corretamente!</div>
+        </div>
+
+        <div class="slide slide-comparison">
+          <div class="slide-num">Slide 11</div>
+          <div class="slide-icon">⚠️ ERRO COMUM</div>
+          <div class="comp-grid">
+            <div class="comp-left">
+              <div class="comp-label">❌ ERRADO</div>
+              <div class="comp-text">Forma errada de usar PROFESSIONS</div>
+              <div class="comp-note">Erro comum</div>
+            </div>
+            <div class="comp-vs">VS</div>
+            <div class="comp-right">
+              <div class="comp-label">✅ CERTO</div>
+              <div class="comp-text">Forma correta de usar PROFESSIONS</div>
+              <div class="comp-note">Forma apropriada</div>
+            </div>
+          </div>
+          <div class="comp-explanation">Nunca faça o erro comum com PROFESSIONS</div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 12</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Pergunta sobre PROFESSIONS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt ">A) Opção A</div>
+            
+              <div class="quiz-opt correct">B) Opção B</div>
+            
+              <div class="quiz-opt ">C) Opção C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-quiz">
+          <div class="slide-num">Slide 13</div>
+          <div class="slide-icon">🎯 QUIZ</div>
+          <div class="quiz-question">🎯 Outra pergunta sobre PROFESSIONS</div>
+          <div class="quiz-options">
+            
+              <div class="quiz-opt correct">A) Resposta A</div>
+            
+              <div class="quiz-opt ">B) Resposta B</div>
+            
+              <div class="quiz-opt ">C) Resposta C</div>
+            
+          </div>
+        </div>
+
+        <div class="slide slide-fill">
+          <div class="slide-num">Slide 14</div>
+          <div class="slide-icon">✍️ COMPLETE</div>
+          <div class="fill-prompt">✍️ Complete:</div>
+          <div class="fill-sentence">Complete a frase sobre PROFESSIONS: _____</div>
+          <div class="fill-answer">Resposta: <strong>resposta</strong></div>
+        </div>
+
+        <div class="slide slide-list">
+          <div class="slide-num">Slide 15</div>
+          <div class="slide-icon">📝 RESUMO - PROFESSIONS</div>
+          <ul class="list-items">
+            <li>✅ <strong>PROFESSIONS</strong> é importante</li><li>🎯 Use para Profissões</li><li>🗣️ Pronuncia-se corretamente</li><li>💡 Pratique com exemplos reais</li>
+          </ul>
+        </div>
+
+        <div class="slide slide-end">
+          <div class="slide-num">Slide 16</div>
+          <div class="end-text">🎉 FIM DA AULA</div>
+        </div>
+      
+    <div class="vocab-section">
+      <h3>📚 Vocabulário (27 palavras)</h3>
+      <table class="vocab-table">
+        <tr><th></th><th>Português</th><th>English</th><th>Nível</th></tr>
+        
+          <tr>
+            <td>📚</td>
+            <td>Termo 1</td>
+            <td>Term 1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 2</td>
+            <td>Term 2</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✨</td>
+            <td>Termo 3</td>
+            <td>Term 3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🔥</td>
+            <td>Termo 4</td>
+            <td>Term 4</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>⭐</td>
+            <td>Termo 5</td>
+            <td>Term 5</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>💡</td>
+            <td>Termo 6</td>
+            <td>Term 6</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎨</td>
+            <td>Termo 7</td>
+            <td>Term 7</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎭</td>
+            <td>Termo 8</td>
+            <td>Term 8</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎪</td>
+            <td>Termo 9</td>
+            <td>Term 9</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎬</td>
+            <td>Termo 10</td>
+            <td>Term 10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎤</td>
+            <td>Termo 11</td>
+            <td>Term 11</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎮</td>
+            <td>Termo 12</td>
+            <td>Term 12</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎲</td>
+            <td>Termo 13</td>
+            <td>Term 13</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎯</td>
+            <td>Termo 14</td>
+            <td>Term 14</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎳</td>
+            <td>Termo 15</td>
+            <td>Term 15</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎸</td>
+            <td>Termo 16</td>
+            <td>Term 16</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎺</td>
+            <td>Termo 17</td>
+            <td>Term 17</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎻</td>
+            <td>Termo 18</td>
+            <td>Term 18</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🥁</td>
+            <td>Termo 19</td>
+            <td>Term 19</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎼</td>
+            <td>Termo 20</td>
+            <td>Term 20</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>🎵</td>
+            <td>Termo 21</td>
+            <td>Term 21</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🎶</td>
+            <td>Termo 22</td>
+            <td>Term 22</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📚</td>
+            <td>Termo 23</td>
+            <td>Term 23</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>📖</td>
+            <td>Termo 24</td>
+            <td>Term 24</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>📝</td>
+            <td>Termo 25</td>
+            <td>Term 25</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>✏️</td>
+            <td>Termo 26</td>
+            <td>Term 26</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>🖊️</td>
+            <td>Termo 27</td>
+            <td>Term 27</td>
+            <td>2</td>
+          </tr>
+      </table>
+    </div>
+    </div>
+
+</body>
+</html>
